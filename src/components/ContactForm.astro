@@ -13,9 +13,9 @@ import { practice } from '../practice';
       What are you interested in?
       <select id="topic" name="Topic" required>
         <option value="">Choose a topic</option>
-        <option value="supervision">Clinical supervision</option>
-        <option value="therapy">Individual therapy</option>
-        <option value="general">General question</option>
+        <option value="supervision" data-subject="Clinical Supervision Inquiry">Clinical supervision</option>
+        <option value="therapy" data-subject="Individual Therapy Inquiry">Individual therapy</option>
+        <option value="general" data-subject="General Inquiry">General question</option>
       </select>
     </label>
     <label>
@@ -90,13 +90,19 @@ import { practice } from '../practice';
   </form>
   <div id="review" hidden>
     <p id="review-heading" tabindex="-1">Check your details, then open your email app and press Send. Nothing has been sent yet.</p>
-    <pre id="draft"></pre>
+    <div class="email-preview">
+      <dl>
+        <dt>To</dt><dd id="recipient">{practice.email}</dd>
+        <dt>Subject</dt><dd id="subject"></dd>
+      </dl>
+      <div id="draft"></div>
+    </div>
     <div class="actions">
       <a id="compose" class="button"><Mail size={18} /> Open email app</a>
       <button id="edit" type="button" class="link">Edit details</button>
     </div>
-    <p class="hint">If your email app doesn’t open, copy the details above into an email to <span id="recipient">{practice.email}</span>.</p>
-    <button id="copy" type="button" class="link" hidden>Copy details</button>
+    <p class="hint">If your email app doesn’t open, use the recipient and subject above and copy the message into a new email.</p>
+    <button id="copy" type="button" class="link" hidden>Copy email body</button>
     <span class="hint" role="status"></span>
   </div>
 </section>
@@ -112,9 +118,11 @@ import { practice } from '../practice';
   const start = form.querySelector<HTMLLabelElement>('#start-field')!;
   const review = document.querySelector<HTMLElement>('#review')!;
   const compose = review.querySelector<HTMLAnchorElement>('#compose')!;
+  const subject = review.querySelector<HTMLElement>('#subject')!;
   const draft = review.querySelector<HTMLElement>('#draft')!;
   const copy = review.querySelector<HTMLButtonElement>('#copy')!;
   const status = review.querySelector<HTMLElement>('[role=status]')!;
+  let emailBody = '';
 
   function updateFields() {
     // Disabled fields stay out of validation and the draft when the topic changes.
@@ -132,7 +140,9 @@ import { practice } from '../practice';
   function showForm() {
     review.hidden = true;
     compose.removeAttribute('href');
-    draft.textContent = '';
+    subject.textContent = '';
+    draft.replaceChildren();
+    emailBody = '';
     status.textContent = '';
     form.hidden = false;
     updateFields();
@@ -142,6 +152,36 @@ import { practice } from '../practice';
     const key = location.hash.slice(1);
     if (['therapy', 'supervision', 'general'].includes(key)) topic.value = key;
     showForm();
+  }
+
+  // Mail apps accept plain text via mailto. Build it alongside the formatted preview
+  // so the same sections, field order and values also reach the clipboard.
+  function formatDraft(data: FormData) {
+    const sections: string[] = [];
+    function addSection(title: string, content: string | string[]) {
+      const text = Array.isArray(content) ? content.map(line => `• ${line}`).join('\n') : content;
+      if (!text) return;
+
+      const heading = document.createElement('h3');
+      heading.textContent = title;
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      draft.append(heading, paragraph);
+      sections.push(`${title.toUpperCase()}\n${'-'.repeat(title.length)}\n${text}`);
+    }
+
+    const fields = (...labels: string[]) => labels.flatMap(label => {
+      const value = data.get(label)?.toString().trim();
+      return value ? [`${label}: ${value}`] : [];
+    });
+    addSection('Message', message.value.trim());
+    if (topic.value === 'supervision') {
+      addSection('Supervision details', fields('Current license', 'Supervision format', 'Preferred start'));
+    } else if (topic.value === 'therapy') {
+      addSection('Therapy details', fields('Session preference', 'Preferred start'));
+    }
+    addSection('Contact details', fields('Name', 'Preferred reply', 'Email', 'Phone'));
+    return sections.join('\n\n').replace(/\r?\n/g, '\r\n');
   }
 
   topic.addEventListener('change', updateFields);
@@ -162,16 +202,11 @@ import { practice } from '../practice';
     }
     if (!form.reportValidity()) return;
 
-    const data = new FormData(form);
-    data.set('Topic', topic.selectedOptions[0].text);
-    const lines: string[] = [];
-    data.forEach((value, label) => {
-      if (typeof value === 'string' && value.trim()) lines.push(`${label}: ${value.trim()}`);
-    });
-    const body = lines.join('\r\n');
+    const title = topic.selectedOptions[0].dataset.subject!;
+    subject.textContent = title;
+    emailBody = formatDraft(new FormData(form));
     const recipient = review.querySelector('#recipient')!.textContent;
-    compose.href = `mailto:${recipient}?subject=Website%20inquiry&body=${encodeURIComponent(body)}`;
-    draft.textContent = body;
+    compose.href = `mailto:${recipient}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(emailBody)}`;
     form.hidden = true;
     review.hidden = false;
     review.querySelector<HTMLElement>('#review-heading')!.focus();
@@ -184,8 +219,8 @@ import { practice } from '../practice';
     copy.hidden = false;
     copy.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(draft.textContent);
-        status.textContent = 'Details copied.';
+        await navigator.clipboard.writeText(emailBody);
+        status.textContent = 'Message copied.';
       } catch {
         status.textContent = 'Select the text above to copy it manually.';
       }
@@ -217,15 +252,22 @@ import { practice } from '../practice';
   select, button { cursor: pointer; }
   button { justify-self: start; }
   #privacy { margin-top: -10px; }
-  #draft {
-    background: var(--mist); border-radius: 9px; padding: 20px; white-space: pre-wrap;
-    overflow-wrap: anywhere; font: inherit;
+  .email-preview { margin-top: 22px; border: 1px solid var(--rule); border-radius: 10px; overflow-wrap: anywhere; }
+  dl {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px;
+    padding: 18px 22px; margin: 0; background: var(--mist); border-radius: 10px 10px 0 0;
   }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  #subject { font-weight: 600; }
+  #draft { padding: 0 22px; }
+  #draft :global(h3) { font: 650 17px/1.5 'DM Sans Variable', sans-serif; letter-spacing: normal; padding-top: 18px; }
+  #draft :global(p) { color: var(--body); white-space: pre-wrap; padding: 5px 0 18px; }
+  #draft :global(p:not(:last-child)) { border-bottom: 1px solid var(--rule); }
   .actions { margin: 20px 0; }
   #edit { margin: 0; background: none; border: none; padding: 12px; }
   #copy { border: none; padding-inline: 0; margin: 8px 12px 0 0; background: none; }
   #copy[hidden] { display: none; }
-  #recipient { overflow-wrap: anywhere; }
   @media (max-width: 600px) {
     form:not([hidden]), fieldset:not([hidden]) { grid-template-columns: 1fr; gap: 16px; }
     button[type=submit] { justify-self: stretch; }
