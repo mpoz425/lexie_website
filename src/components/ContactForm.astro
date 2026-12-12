@@ -1,109 +1,91 @@
 ---
-import { ArrowRight, Mail } from '@lucide/astro';
+import { ArrowRight, CircleCheck } from '@lucide/astro';
 import { practice } from '../practice';
+import { licenses, replies, supervisionFormats, therapyFormats, timeframes } from '../contactOptions';
 ---
 <section aria-labelledby="inquiry-title">
   <h2 id="inquiry-title">Your inquiry</h2>
   <noscript>
     <p>Enable JavaScript to use the form, or call me at <a href={`tel:${practice.tel}`}>{practice.phone}</a>.</p>
   </noscript>
-  <form id="inquiry" method="post" hidden>
+  <form id="inquiry" method="post" action="/api/contact/" hidden>
     <p class="wide hint">All fields are required unless marked optional.</p>
+    <label class="trap" aria-hidden="true">Leave this field empty
+      <input name="website" tabindex="-1" autocomplete="off" />
+    </label>
     <label class="wide">
       What are you interested in?
-      <select id="topic" name="Topic" required>
+      <select id="topic" name="topic" required>
         <option value="">Choose a topic</option>
-        <option value="supervision" data-subject="Clinical Supervision Inquiry">Clinical supervision</option>
-        <option value="therapy" data-subject="Individual Therapy Inquiry">Individual therapy</option>
-        <option value="general" data-subject="General Inquiry">General question</option>
+        <option value="supervision">Clinical supervision</option>
+        <option value="therapy">Individual therapy</option>
+        <option value="general">General question</option>
       </select>
     </label>
     <label>
       Full name
-      <input name="Name" autocomplete="name" maxlength="100" required />
+      <input name="name" autocomplete="name" maxlength="100" required />
     </label>
     <label>
       Email address
-      <input type="email" name="Email" autocomplete="email" maxlength="254" pattern=".+@.+\..+" title="Enter an email address such as name@example.com." required />
+      <input type="email" name="email" autocomplete="email" maxlength="254" pattern=".+@.+\..+" title="Enter an email address such as name@example.com." required />
     </label>
     <label>
       Preferred reply
-      <select id="reply" name="Preferred reply" required>
+      <select id="reply" name="reply" required>
         <option value="">Choose a method</option>
-        <option>Email</option>
-        <option>Text message</option>
-        <option>Phone call</option>
+        {replies.map(option => <option>{option}</option>)}
       </select>
     </label>
     <label>
       Phone number <span id="phone-note">(optional)</span>
-      <input type="tel" id="phone" name="Phone" autocomplete="tel" maxlength="25" />
+      <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="25" />
     </label>
     <fieldset class="wide" id="supervision-fields" hidden disabled>
       <legend>Clinical supervision</legend>
       <label>
         Current license
-        <select name="Current license" required>
+        <select name="license" required>
           <option value="">Choose a license</option>
-          <option>LSW</option>
-          <option>LPC</option>
-          <option>Other</option>
-          <option>License pending</option>
+          {licenses.map(option => <option>{option}</option>)}
         </select>
       </label>
       <label>
         Supervision format
-        <select name="Supervision format" required>
+        <select name="format" required>
           <option value="">Choose a format</option>
-          <option>Individual</option>
-          <option>Group</option>
-          <option>Open to either</option>
+          {supervisionFormats.map(option => <option>{option}</option>)}
         </select>
       </label>
     </fieldset>
     <label id="therapy-field" hidden>
       Session preference
-      <select name="Session preference" disabled required>
+      <select name="session" disabled required>
         <option value="">Choose a format</option>
-        <option>In person in Chicago</option>
-        <option>Telehealth in Illinois</option>
-        <option>Open to either</option>
+        {therapyFormats.map(option => <option>{option}</option>)}
       </select>
     </label>
     <label id="start-field" hidden>
       When would you like to start?
-      <select name="Preferred start" disabled required>
+      <select name="start" disabled required>
         <option value="">Choose a timeframe</option>
-        <option>As soon as possible</option>
-        <option>Within a month</option>
-        <option>In 1–3 months</option>
-        <option>Later or flexible</option>
-        <option>Just gathering information</option>
+        {timeframes.map(option => <option>{option}</option>)}
       </select>
     </label>
     <label class="wide">
       Message <span id="message-note">(optional)</span>
-      <textarea name="Message" id="message" rows="4" maxlength="400" aria-describedby="privacy"></textarea>
+      <textarea name="message" id="message" rows="4" maxlength="400" aria-describedby="privacy"></textarea>
     </label>
-    <p class="wide hint" id="privacy">Please leave out health information and details that could identify a client. This form prepares an email, not a secure clinical message.</p>
-    <button class="button wide" type="submit">Review inquiry <ArrowRight size={18} /></button>
+    <p class="wide hint" id="privacy">This form sends an email to my office. Please don’t include health information or details that could identify a client.</p>
+    <button class="button wide" type="submit"><span>Send inquiry</span> <ArrowRight size={18} /></button>
   </form>
-  <div id="review" hidden>
-    <p id="review-heading" tabindex="-1">Check your details, then open your email app and press Send. Nothing has been sent yet.</p>
-    <div class="email-preview">
-      <dl>
-        <dt>To</dt><dd id="recipient">{practice.email}</dd>
-        <dt>Subject</dt><dd id="subject"></dd>
-      </dl>
-      <div id="draft"></div>
-    </div>
-    <div class="actions">
-      <a id="compose" class="button"><Mail size={18} /> Open email app</a>
-      <button id="edit" type="button" class="link">Edit details</button>
-    </div>
-    <p class="hint">If your email app doesn’t open, use the recipient and subject above and copy the message into a new email.</p>
-    <button id="copy" type="button" class="link" hidden>Copy email body</button>
-    <span class="hint" role="status"></span>
+  <p id="send-error" role="alert" tabindex="-1" hidden>
+    <span></span> You can also call <a href={`tel:${practice.tel}`}>{practice.phone}</a>.
+  </p>
+  <div id="confirmation" role="status" tabindex="-1" hidden>
+    <CircleCheck size={32} aria-hidden="true" />
+    <h3>Inquiry sent</h3>
+    <p>Thank you for reaching out. I’ll get back to you using your preferred contact method.</p>
   </div>
 </section>
 
@@ -116,16 +98,13 @@ import { practice } from '../practice';
   const supervision = form.querySelector<HTMLFieldSetElement>('#supervision-fields')!;
   const therapy = form.querySelector<HTMLLabelElement>('#therapy-field')!;
   const start = form.querySelector<HTMLLabelElement>('#start-field')!;
-  const review = document.querySelector<HTMLElement>('#review')!;
-  const compose = review.querySelector<HTMLAnchorElement>('#compose')!;
-  const subject = review.querySelector<HTMLElement>('#subject')!;
-  const draft = review.querySelector<HTMLElement>('#draft')!;
-  const copy = review.querySelector<HTMLButtonElement>('#copy')!;
-  const status = review.querySelector<HTMLElement>('[role=status]')!;
-  let emailBody = '';
+  const button = form.querySelector('button')!;
+  const confirmation = document.querySelector<HTMLElement>('#confirmation')!;
+  const error = document.querySelector<HTMLElement>('#send-error')!;
+  let requestId = crypto.randomUUID();
 
   function updateFields() {
-    // Disabled fields stay out of validation and the draft when the topic changes.
+    // Disabled fields stay out of validation and submission when the topic changes.
     supervision.hidden = supervision.disabled = topic.value !== 'supervision';
     therapy.hidden = therapy.querySelector('select')!.disabled = topic.value !== 'therapy';
     start.hidden = start.querySelector('select')!.disabled = supervision.hidden && therapy.hidden;
@@ -137,64 +116,31 @@ import { practice } from '../practice';
     form.querySelector<HTMLElement>('#message-note')!.hidden = message.required;
   }
 
-  function showForm() {
-    review.hidden = true;
-    compose.removeAttribute('href');
-    subject.textContent = '';
-    draft.replaceChildren();
-    emailBody = '';
-    status.textContent = '';
-    form.hidden = false;
-    updateFields();
-  }
-
   function applyTopic() {
+    if (button.disabled || !confirmation.hidden) return;
     const key = location.hash.slice(1);
-    if (['therapy', 'supervision', 'general'].includes(key)) topic.value = key;
-    showForm();
-  }
-
-  // Mail apps accept plain text via mailto. Build it alongside the formatted preview
-  // so the same sections, field order and values also reach the clipboard.
-  function formatDraft(data: FormData) {
-    const sections: string[] = [];
-    function addSection(title: string, content: string | string[]) {
-      const text = Array.isArray(content) ? content.map(line => `• ${line}`).join('\n') : content;
-      if (!text) return;
-
-      const heading = document.createElement('h3');
-      heading.textContent = title;
-      const paragraph = document.createElement('p');
-      paragraph.textContent = text;
-      draft.append(heading, paragraph);
-      sections.push(`${title.toUpperCase()}\n${'-'.repeat(title.length)}\n${text}`);
+    if (['therapy', 'supervision', 'general'].includes(key) && topic.value !== key) {
+      topic.value = key;
+      requestId = crypto.randomUUID();
     }
-
-    const fields = (...labels: string[]) => labels.flatMap(label => {
-      const value = data.get(label)?.toString().trim();
-      return value ? [`${label}: ${value}`] : [];
-    });
-    addSection('Message', message.value.trim());
-    if (topic.value === 'supervision') {
-      addSection('Supervision details', fields('Current license', 'Supervision format', 'Preferred start'));
-    } else if (topic.value === 'therapy') {
-      addSection('Therapy details', fields('Session preference', 'Preferred start'));
-    }
-    addSection('Contact details', fields('Name', 'Preferred reply', 'Email', 'Phone'));
-    return sections.join('\n\n').replace(/\r?\n/g, '\r\n');
+    updateFields();
   }
 
   topic.addEventListener('change', updateFields);
   reply.addEventListener('change', updateFields);
   form.addEventListener('input', event => {
+    // Reuse the same delivery key on retry unless the visitor changes their inquiry.
+    requestId = crypto.randomUUID();
+    error.hidden = true;
     const field = event.target;
     if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
       field.setCustomValidity('');
     }
   });
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    const name = form.querySelector<HTMLInputElement>('[name="Name"]')!;
+    if (button.disabled || form.hidden) return;
+    const name = form.querySelector<HTMLInputElement>('[name="name"]')!;
     if (!name.value.trim()) name.setCustomValidity('Enter your name.');
     if (message.required && !message.value.trim()) message.setCustomValidity('Enter your question.');
     if (phone.value && (!/^\+?[\d ().-]+$/.test(phone.value) || !/^\d{10,15}$/.test(phone.value.replace(/\D/g, '')))) {
@@ -202,32 +148,40 @@ import { practice } from '../practice';
     }
     if (!form.reportValidity()) return;
 
-    const title = topic.selectedOptions[0].dataset.subject!;
-    subject.textContent = title;
-    emailBody = formatDraft(new FormData(form));
-    const recipient = review.querySelector('#recipient')!.textContent;
-    compose.href = `mailto:${recipient}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(emailBody)}`;
-    form.hidden = true;
-    review.hidden = false;
-    review.querySelector<HTMLElement>('#review-heading')!.focus();
+    const payload = { ...Object.fromEntries(new FormData(form)), requestId };
+    const label = button.querySelector('span')!;
+    error.hidden = true;
+    button.disabled = true;
+    label.textContent = 'Sending…';
+    form.inert = true;
+    let failure = 'I couldn’t confirm your inquiry was sent. Please try again.';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(18000),
+      });
+      if (response.status === 400) failure = 'Please check your contact details and required fields.';
+      if (response.status === 503) failure = 'Online inquiries are temporarily unavailable.';
+      if (!response.ok || (await response.json()).ok !== true) throw new Error();
+      form.reset();
+      form.hidden = true;
+      confirmation.hidden = false;
+      confirmation.focus();
+    } catch {
+      error.querySelector('span')!.textContent = failure;
+      error.hidden = false;
+      error.focus();
+    } finally {
+      form.inert = false;
+      button.disabled = false;
+      label.textContent = 'Send inquiry';
+    }
   });
-  review.querySelector('#edit')!.addEventListener('click', () => {
-    showForm();
-    topic.focus();
-  });
-  if (navigator.clipboard) {
-    copy.hidden = false;
-    copy.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(emailBody);
-        status.textContent = 'Message copied.';
-      } catch {
-        status.textContent = 'Select the text above to copy it manually.';
-      }
-    });
-  }
   window.addEventListener('hashchange', applyTopic);
   applyTopic();
+  form.hidden = false;
 </script>
 
 <style>
@@ -237,7 +191,7 @@ import { practice } from '../practice';
   }
   .wide { grid-column: 1 / -1; }
   fieldset { border: none; min-width: 0; margin: 0; padding: 0; }
-  legend { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  legend, .trap { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
   label { font-size: 16px; font-weight: 600; }
   label span, .hint { color: var(--muted); font-size: 15px; font-weight: 400; }
   input, select, textarea {
@@ -252,22 +206,11 @@ import { practice } from '../practice';
   select, button { cursor: pointer; }
   button { justify-self: start; }
   #privacy { margin-top: -10px; }
-  .email-preview { margin-top: 22px; border: 1px solid var(--rule); border-radius: 10px; overflow-wrap: anywhere; }
-  dl {
-    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px;
-    padding: 18px 22px; margin: 0; background: var(--mist); border-radius: 10px 10px 0 0;
-  }
-  dt { color: var(--muted); }
-  dd { margin: 0; }
-  #subject { font-weight: 600; }
-  #draft { padding: 0 22px; }
-  #draft :global(h3) { font: 650 17px/1.5 'DM Sans Variable', sans-serif; letter-spacing: normal; padding-top: 18px; }
-  #draft :global(p) { color: var(--body); white-space: pre-wrap; padding: 5px 0 18px; }
-  #draft :global(p:not(:last-child)) { border-bottom: 1px solid var(--rule); }
-  .actions { margin: 20px 0; }
-  #edit { margin: 0; background: none; border: none; padding: 12px; }
-  #copy { border: none; padding-inline: 0; margin: 8px 12px 0 0; background: none; }
-  #copy[hidden] { display: none; }
+  button:disabled { opacity: .7; cursor: wait; }
+  #send-error { margin-top: 18px; color: #923330; }
+  #send-error a { text-decoration: underline; }
+  #confirmation { padding: 28px; border-radius: 12px; background: var(--mist); }
+  #confirmation h3 { margin: 16px 0 8px; }
   @media (max-width: 600px) {
     form:not([hidden]), fieldset:not([hidden]) { grid-template-columns: 1fr; gap: 16px; }
     button[type=submit] { justify-self: stretch; }

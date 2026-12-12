@@ -1,22 +1,26 @@
 # Lexie Martin-Browne, LCSW
 
-Static Astro site for a Chicago therapy and clinical supervision practice. Use Node 22.23.4+ and npm 9.6.5+.
+Astro site for a Chicago therapy and clinical supervision practice. The six public pages are prerendered; `/api/contact/` runs as a Vercel function. Use Node 22.23.4+ and npm 9.6.5+.
 
 ```sh
 npm ci
-npm run dev
 npm run check
+npm test
 npm run build
-npm run preview
+npm run dev
 ```
 
-Deploy `dist/` to a static host with directory indexes. Confirm the `site` origin in `astro.config.mjs` and `public/robots.txt` before launch. The sitemap and canonical URLs use the current www domain. The site has no intake database, analytics scripts, or third-party font requests.
+Deploy the repository with Vercel's Astro preset and default build/output settings. Remove any hardcoded static `dist/` output override: the Astro adapter produces `.vercel/output` including the function. Confirm the `site` origin in `astro.config.mjs` and `public/robots.txt` before launch.
 
 ### Contact form
 
-The form checks required fields in the browser and lets the visitor review and edit a draft. It does not submit to a server. The visitor must send the message in their email app or copy the details into an email to the practice address in `src/practice.ts`. This is for administrative inquiries only, not clinical intake.
+1. [Verify a sending domain in Resend](https://resend.com/domains) using the DNS records Resend provides. Create a [sending-only API key](https://resend.com/api-keys) for that domain.
+2. Under Vercel → Project Settings → Environment Variables, set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` for Production. The latter is a plain address on the verified domain, e.g. `inquiries@martinbrownelcsw.com`. Neither variable should be public. Leave credentials unset in untrusted previews.
+3. Redeploy. Set a Vercel Firewall rate limit for `POST /api/contact/` before directing public traffic to the form. With the practice's approval, use fictional details for a smoke test and confirm receipt in Lexie's inbox. The recipient is fixed in `src/practice.ts`; Reply-To is the visitor's address.
 
-Use `/contact/#supervision` or `/contact/#therapy` to preselect the relevant fields. Check that switching topics excludes the previous topic's fields from the draft, phone replies require a number, and general questions require a message. Test with fictional data and stop before sending.
+`npm test` uses a mock provider and sends no email. For development, see `.env.example`. Without sender credentials the endpoint returns 503, the form keeps entries for retry and shows the office number. A success means Resend accepted the message, not that it reached the inbox. Retries of an unchanged submission reuse the same delivery key. The form never sends automated replies to visitors.
+
+Use `/contact/#supervision` and `/contact/#therapy` to preselect the relevant fields. The server checks the required fields again and sends a branded HTML email with a plain-text alternative. The application does not log or store inquiry bodies. Vercel, Resend and the receiving mailbox process the data; review the practice's privacy requirements, vendor terms, retention and tracking settings before enabling real submissions. Even a general inquiry can include health information. This form is not for clinical intake.
 
 ## Rebuild plan
 
