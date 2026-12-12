@@ -10,7 +10,13 @@ npm run build
 npm run preview
 ```
 
-Deploy `dist/` to a static host with directory indexes. Confirm the `site` origin in `astro.config.mjs` and `public/robots.txt` before launch. The sitemap and canonical URLs use the current www domain. Contact links open the visitor's mail or phone app; the site has no intake database, analytics scripts, or third-party font requests.
+Deploy `dist/` to a static host with directory indexes. Confirm the `site` origin in `astro.config.mjs` and `public/robots.txt` before launch. The sitemap and canonical URLs use the current www domain. The site has no intake database, analytics scripts, or third-party font requests.
+
+### Contact form
+
+The form checks required fields in the browser and lets the visitor review and edit a draft. It does not submit to a server. The visitor must send the message in their email app or copy the details into an email to the practice address in `src/practice.ts`. This is for administrative inquiries only, not clinical intake.
+
+Use `/contact/#supervision` or `/contact/#therapy` to preselect the relevant fields. Check that switching topics excludes the previous topic's fields from the draft, phone replies require a number, and general questions require a message. Test with fictional data and stop before sending.
 
 ## Rebuild plan
 
@@ -19,7 +25,7 @@ Deploy `dist/` to a static host with directory indexes. Confirm the `site` origi
 - **One practice, two ways in.** The [original home](https://www.martinbrownelcsw.com/home) leads with Lexie's portrait and personal welcome. Keep that human introduction, but name both services before asking the visitor to read a bio. Give supervision the first, filled action and therapy the adjacent action. Keep both visible without a menu, timed slide, or quiz.
 - **Use a quiet blue palette.** Pair navy `#183754` headings with blue `#285C89` controls, white reading areas and pale blue `#EFF6FB` sections. Use upright Newsreader for headings and DM Sans for body text and controls. Keep the portrait free of text and let the headings describe the services directly.
 - **Demonstrate clinical fit.** Use real training, a verifiable license number, and examples of clinical questions. Distinguish EMDR training from certification. Never imply a caseload, number of supervisees, success rate, guaranteed hours, or available appointment without confirmation.
-- **Keep interactions low-pressure.** Use direct links, keyboard-friendly disclosures and topic-specific email prompts. Don't collect clinical details, transmit topic selections to analytics, or use pop-ups, autoplay, or retargeting.
+- **Keep interactions low-pressure.** Use direct links, keyboard-friendly disclosures and topic-specific form fields. Don't collect clinical details, transmit topic selections to analytics, or use pop-ups, autoplay, or retargeting.
 
 ### Search and content strategy
 
