@@ -18,23 +18,23 @@ Deploy `dist/` to a static host with directory indexes. Confirm the `site` origi
 
 - **One practice, two ways in.** The [original home](https://www.martinbrownelcsw.com/home) leads with Lexie's portrait and personal welcome. Keep that human introduction, but name both services before asking the visitor to read a bio. Give supervision the first, filled action and therapy the adjacent action. Keep both visible without a menu, timed slide, or quiz.
 - **Use a quiet blue palette.** Pair navy `#183754` headings with blue `#285C89` controls, white reading areas and pale blue `#EFF6FB` sections. Use upright Newsreader for headings and DM Sans for body text and controls. Keep the portrait free of text and let the headings describe the services directly.
-- **Demonstrate clinical fit.** Use real training, a verifiable license number, and examples of clinical questions. Distinguish EMDR training and Gottman Level 1 from certification. Never imply a caseload, number of supervisees, success rate, guaranteed hours, or available appointment without confirmation.
+- **Demonstrate clinical fit.** Use real training, a verifiable license number, and examples of clinical questions. Distinguish EMDR training from certification. Never imply a caseload, number of supervisees, success rate, guaranteed hours, or available appointment without confirmation.
 - **Keep interactions low-pressure.** Use direct links, keyboard-friendly disclosures and topic-specific email prompts. Don't collect clinical details, transmit topic selections to analytics, or use pop-ups, autoplay, or retargeting.
 
 ### Search and content strategy
 
 | Visitor intent | Primary destination | Next step |
 | --- | --- | --- |
-| Illinois clinical supervision, LCSW supervision Chicago, LCPC supervision Illinois | `/clinical-supervision-illinois/` | Compare LSW and LPC paths, check state rules, ask about supervision |
-| Chicago therapist, Illinois telehealth, trauma, OCD or couples therapy | `/services/` | Understand the approach, check `/fees-insurance/`, ask about therapy |
+| Individual and group clinical supervision, LCSW supervision Chicago, LCPC supervision Illinois | `/clinical-supervision-illinois/` | Compare supervision formats and license paths, check state rules, ask about openings |
+| Chicago therapist, Illinois telehealth, trauma, OCD or individual therapy | `/services/` | Understand the approach, check `/fees-insurance/`, ask about therapy |
 | Lexie's training, experience and location | `/about/`, `/contact/` | Check credentials, email, call or get directions |
 
 Keep one substantial supervision page until the two professions have enough distinctive material to warrant separate guides. Possible additions: a checklist for arranging outside supervision with an employer and a guide to the first supervision meeting. Have Lexie review each for clinical accuracy and date any regulatory guidance. Avoid near-duplicate city pages.
 
 ### Before publication
 
-1. Get Lexie's approval of the first-person copy, education, work history, license, portrait use, individual fee, insurance list and office details. Check the different contact details appearing in directory listings against the [practice contact page](https://www.martinbrownelcsw.com/contact). Update shared details in `src/practice.ts` and check the directions in `src/pages/contact.astro`.
-2. Ask Lexie for supervision fees, openings, individual/group formats, virtual/in-person options, documentation process and employer coordination requirements for each track. Publish confirmed specifics in place of the inquiry-only FAQ. Do not infer these from therapy policies.
+1. Get Lexie's approval of the first-person copy, education, work history, license, portrait use, individual fee and insurance list. Check that directory listings and directions match the new office address in `src/practice.ts`.
+2. Ask Lexie for fees, openings, virtual/in-person options, documentation process and employer coordination requirements for individual and group supervision. Publish confirmed specifics in place of the inquiry-only FAQ. Do not infer these from therapy policies.
 3. Review current [social work rules](https://ilga.gov/commission/jcar/admincode/068/068014700000200R.html), [counseling rules](https://www.ilga.gov/commission/jcar/admincode/068/068013750B01300R.html), and [IDFPR license status](https://idfpr.illinois.gov/checklicense.html). Recheck when requirements change.
 4. Configure permanent host redirects from `/home` and `/home/` to `/`, and normalize the existing `/services`, `/fees-insurance` and `/contact` paths to their slash variants. Astro includes a static `/home/` fallback. Check old links, canonical URLs, mobile navigation, the two contact paths, and the live sitemap after DNS cutover.
 

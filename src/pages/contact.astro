@@ -9,13 +9,13 @@ const locality = `${city}, ${state} ${zip}`;
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${street}, ${locality}`)}`;
 const topics = [
   { key: 'general', label: 'General', hint: 'Tell me how to reach you and what you’d like to ask.' },
-  { key: 'supervision', label: 'Clinical supervision', hint: 'Let me know which license you hold, where you work and when you’d like to start.' },
-  { key: 'therapy', label: 'Therapy', hint: 'Let me know if you’re looking for individual or couples therapy and whether you prefer the Chicago office or telehealth.' },
+  { key: 'supervision', label: 'Clinical supervision', hint: 'Let me know which license you hold, when you’d like to start and whether you prefer individual or group supervision.' },
+  { key: 'therapy', label: 'Therapy', hint: 'Let me know whether you prefer in-person sessions in Chicago or telehealth.' },
 ];
 ---
 <Site
-  title="Contact Lexie Martin-Browne, LCSW | Ravenswood, Chicago"
-  description="Contact Lexie about therapy or Illinois clinical supervision by phone or email. Find directions to the Ravenswood office in Chicago."
+  title="Contact Lexie Martin-Browne, LCSW | Chicago, IL"
+  description={`Contact Lexie about therapy or Illinois clinical supervision by phone or email. Find directions to ${street}, ${locality}.`}
 >
   <Intro title="Contact Lexie">
     Call or email me to ask about fees, current openings or how to schedule a first appointment.
@@ -46,9 +46,8 @@ const topics = [
       <a class="link" href={`tel:${tel}`}><Phone size={18} />{phone}</a>
     </section>
     <section class="office">
-      <h2>Ravenswood office</h2>
+      <h2>Chicago office</h2>
       <p>{street}<br />{locality}</p>
-      <p>The office is just north of Irving Park Road on Ravenswood Avenue, about a five-minute walk from the Irving Park Brown Line station.</p>
       <a class="link" href={directions}>Get directions <ArrowUpRight size={18} /></a>
     </section>
   </div>
