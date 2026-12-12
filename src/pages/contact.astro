@@ -7,7 +7,9 @@ import { practice } from '../practice';
 
 const { phone, tel, street, city, state, zip } = practice;
 const locality = `${city}, ${state} ${zip}`;
-const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${street}, ${locality}`)}`;
+const address = encodeURIComponent(`${street}, ${locality}`);
+const directions = `https://www.google.com/maps/search/?api=1&query=${address}`;
+const mapUrl = `https://www.google.com/maps?q=${address}&z=15&output=embed`;
 ---
 <Site
   title="Contact Lexie Martin-Browne, LCSW | Chicago, IL"
@@ -23,6 +25,13 @@ const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIC
       <p>{street}<br />{locality}</p>
       <a class="link" href={`tel:${tel}`}><Phone size={18} />{phone}</a>
       <a class="link" href={directions}>Get directions <ArrowUpRight size={18} /></a>
+      <iframe
+        title={`Google Maps: ${street}, ${locality}`}
+        src={mapUrl}
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        allowfullscreen
+      ></iframe>
     </section>
   </div>
 </Site>
@@ -31,6 +40,14 @@ const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIC
   h2 { margin-bottom: 20px; }
   .office { border-left: 1px solid var(--rule); padding-left: 4vw; }
   .office a { display: flex; width: fit-content; }
+  .office iframe {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 26vw, 380px);
+    margin-top: 24px;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
   @media (max-width: 820px) {
     .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
     .office { padding: 42px 0 0; border-left: none; border-top: 1px solid var(--rule); }
