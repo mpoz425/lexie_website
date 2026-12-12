@@ -1,0 +1,21 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+interface Props {
+  label: string;
+  action?: string;
+  href?: string;
+}
+const { label, action, href } = Astro.props;
+---
+<section class="forest">
+  <div class="page section intro">
+    <p class="eyebrow">{label}</p>
+    <h1><slot name="title" /></h1>
+    <p><slot /></p>
+    {action && <div class="actions"><a class="button light" href={href}>{action} <ArrowUpRight size={19} /></a></div>}
+  </div>
+</section>
+<style>
+  .intro h1 { max-width: 21ch; text-wrap: balance; }
+  .intro p:not(.eyebrow) { max-width: 61ch; }
+</style>

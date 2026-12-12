@@ -1,0 +1,21 @@
+---
+interface Props { type: 'growth' | 'sunrise' }
+---
+<svg viewBox="0 0 80 80" width="76" height="76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  {Astro.props.type === 'growth' ? (
+    <>
+      <path d="M13 71Q41 52 54 21M22 64Q32 52 25 33M33 55Q42 45 60 46M40 42Q44 34 39 21M47 34Q51 28 62 25" />
+      <path d="M51 28C49 15 55 9 65 5Q65 22 51 28ZM40 41Q24 33 37 11Q46 28 40 41ZM25 57Q10 51 21 27Q32 41 25 57ZM49 31Q54 19 74 22Q62 34 49 31ZM36 51Q46 37 71 44Q58 57 36 51ZM22 64Q35 53 56 63Q39 73 22 64Z" />
+      <path d="M18 67Q29 61 45 63M53 24 60 13" />
+    </>
+  ) : (
+    <>
+      <circle cx="40" cy="40" r="37" stroke-opacity=".6" />
+      <path d="M5 47Q22 39 45 52T72 58M8 55Q17 49 40 60T62 69M12 64Q25 58 48 76M71 46Q61 39 41 50M74 50Q65 47 54 55" />
+      <path d="M25 45a15 15 0 1 1 30 0M40 22V9M33 23 31 15M27 26 20 16M22 31 15 26M19 37 9 34M47 23 49 15M53 26 60 16M58 31 65 26M61 37 71 34" />
+    </>
+  )}
+</svg>
+<style>
+  svg { color: #507260; width: clamp(58px,5vw,80px); height: auto; }
+</style>

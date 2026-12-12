@@ -1,0 +1,91 @@
+---
+import { ArrowUpRight, Mail, Phone } from '@lucide/astro';
+import Intro from '../components/Intro.astro';
+import Site from '../layouts/Site.astro';
+import { practice } from '../practice';
+
+const { email, phone, tel, street, city, state, zip } = practice;
+const locality = `${city}, ${state} ${zip}`;
+const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${street}, ${locality}`)}`;
+const topics = [
+  { key: 'general', label: 'General', hint: 'Tell me how to reach you and what you’d like to ask.' },
+  { key: 'supervision', label: 'Clinical supervision', hint: 'Share your current credential, the license you’re pursuing, your work setting, and your preferred start date.' },
+  { key: 'therapy', label: 'Therapy', hint: 'Let me know if you’re looking for individual or couples therapy and whether you prefer the Chicago office or telehealth.' },
+];
+---
+<Site
+  title="Contact Lexie Martin-Browne, LCSW | Ravenswood, Chicago"
+  description="Contact Lexie about therapy or Illinois clinical supervision by phone or email. Find directions to the Ravenswood office in Chicago."
+>
+  <Intro label="Contact Lexie">
+    <Fragment slot="title">Get in <em>touch</em></Fragment>
+    Call or email me to ask about availability, fees, or whether we might be a good fit. You don’t need to have everything figured out before you reach out.
+  </Intro>
+  <div class="section page contact-grid">
+    <section>
+      <p class="eyebrow">Start a conversation</p>
+      <h2>How can I help?</h2>
+      <fieldset>
+        <legend>Choose a topic for your email</legend>
+        {topics.map(({ key, label }) => (
+          <label>
+            <input type="radio" name="topic" value={key} checked={key === 'general'} />
+            <span>{label}</span>
+          </label>
+        ))}
+      </fieldset>
+      <div aria-live="polite">
+        {topics.map(({ key, label, hint }) => (
+          <div class={`choice ${key}`}>
+            <p>{hint} Please leave out sensitive health details and any identifying information about clients.</p>
+            <a class="button" href={`mailto:${email}?subject=${encodeURIComponent(label+' inquiry')}`}>
+              <Mail size={18} /> Email Lexie <ArrowUpRight size={18} />
+            </a>
+          </div>
+        ))}
+      </div>
+      <p class="address">{email}</p>
+      <a class="link" href={`tel:${tel}`}><Phone size={18} />{phone}</a>
+    </section>
+    <section class="office">
+      <p class="eyebrow">Chicago office</p>
+      <h2>Ravenswood</h2>
+      <p>{street}<br />{locality}</p>
+      <p>The office is just north of Irving Park Road on Ravenswood Avenue, about a five-minute walk from the Irving Park Brown Line station.</p>
+      <a class="link" href={directions}>Get directions <ArrowUpRight size={18} /></a>
+    </section>
+  </div>
+</Site>
+<script>
+  const options = document.querySelectorAll<HTMLInputElement>('input[name="topic"]');
+  function selectTopic() {
+    const topic = Array.from(options).find(input => `#${input.value}` === location.hash);
+    if (topic) topic.checked = true;
+  }
+  selectTopic();
+  window.addEventListener('hashchange', selectTopic);
+</script>
+<style>
+  .contact-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 10%; }
+  h2 { margin-bottom: 20px; }
+  fieldset { display: flex; gap: 8px; margin: 0 0 20px; padding: 0; border: none; flex-wrap: wrap; }
+  legend { padding: 0 0 12px; }
+  label { position: relative; }
+  input { position: absolute; opacity: 0; }
+  input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 3px; }
+  label span { display: block; padding: 10px 17px; border: 1px solid var(--rule); border-radius: 30px; cursor: pointer; font-size: 15px; }
+  label:hover span { border-color: var(--green); }
+  input:checked + span { background: var(--green); border-color: var(--green); color: var(--cream); }
+  .choice { display: none; }
+  section:has([value=general]:checked) .general,
+  section:has([value=supervision]:checked) .supervision,
+  section:has([value=therapy]:checked) .therapy { display: block; }
+  .button { margin-block: 24px 10px; }
+  .address { overflow-wrap: anywhere; }
+  .office { border-left: 1px solid var(--rule); padding-left: 5vw; }
+  @media (max-width: 820px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 44px; }
+    .office { padding: 42px 0 0; border-left: none; border-top: 1px solid var(--rule); }
+    label span { padding: 10px 12px; font-size: 14px; }
+  }
+</style>

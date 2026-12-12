@@ -1,0 +1,40 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Intro from '../components/Intro.astro';
+import Site from '../layouts/Site.astro';
+import { supervision } from '../practice';
+---
+<Site
+  title="Therapy Fees & Insurance | Lexie Martin-Browne, LCSW | Chicago"
+  description="Check individual therapy fees, accepted insurance plans, sliding scale options, and out-of-network billing for Chicago and Illinois telehealth sessions."
+>
+  <Intro label="Therapy in Illinois">
+    <Fragment slot="title">Fees & <em>Insurance</em></Fragment>
+    Individual therapy sessions are $175 for 53 minutes, in the Chicago office or by telehealth. Please contact me for couples counseling rates.
+  </Intro>
+  <section class="section page split">
+    <div>
+      <p class="eyebrow">Planning for therapy</p>
+      <h2>Coverage & payment</h2>
+      <a class="link" href="/contact/#therapy">Ask a billing question <ArrowRight size={18} /></a>
+    </div>
+    <div>
+      <article class="copy">
+        <h3>Insurance I accept</h3>
+        <p>I accept Blue Cross Blue Shield PPO plans (including Anthem Blue Cross), UnitedHealthcare, and Aetna PPO plans. Please check your individual benefits and network status with your insurer before your first session.</p>
+      </article>
+      <article class="copy">
+        <h3>Out-of-network benefits & sliding scale</h3>
+        <p>I can provide a superbill for you to submit to your insurer for possible reimbursement. If you’re uninsured or your plan is out of network, you can ask about sliding scale fees. I offer these on a discretionary basis.</p>
+      </article>
+      <article class="copy">
+        <h3>Good Faith Estimate</h3>
+        <p>If you’re uninsured or paying for care without using insurance, you have the right to a Good Faith Estimate of expected charges. Learn more at <a href="https://www.cms.gov/nosurprises">CMS.gov</a> or call <a href="tel:+18009853059">800-985-3059</a>.</p>
+      </article>
+      <article class="copy">
+        <h3>Looking for supervision rates?</h3>
+        <p>These fees are for therapy. Visit <a href={supervision}>clinical supervision for Illinois LSWs and LPCs</a> or <a href="/contact/#supervision">ask me about supervision fees</a>.</p>
+      </article>
+    </div>
+  </section>
+</Site>

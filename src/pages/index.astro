@@ -1,0 +1,103 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import Site from '../layouts/Site.astro';
+import Illustration from '../components/Illustration.astro';
+import Portrait from '../components/Portrait.astro';
+import { supervision, therapy } from '../practice';
+---
+<Site
+  title="Chicago Therapy & Illinois Clinical Supervision | Lexie Martin-Browne, LCSW"
+  description="Meet Lexie Martin-Browne, LCSW. Clinical supervision for Illinois LSWs and LPCs, and therapy for adults and couples in Chicago and online across Illinois."
+>
+  <section class="forest">
+    <div class="hero page">
+      <div>
+        <p class="eyebrow">Licensed Clinical Social Worker</p>
+        <h1>Therapy & Clinical<br /> Supervision <em>in Illinois</em></h1>
+        <p class="lead">I’m Lexie Martin-Browne, LCSW. I offer therapy for adults and couples in Chicago and online across Illinois, and clinical supervision for LSWs and LPCs pursuing independent licensure.</p>
+        <div class="actions">
+          <a class="button light" href={supervision}>Explore Supervision <ArrowRight size={19} /></a>
+          <a class="button outline" href={therapy}>Explore Therapy <ArrowRight size={19} /></a>
+        </div>
+      </div>
+      <Portrait />
+    </div>
+  </section>
+  <div class="paths page">
+    <section>
+      <Illustration type="growth" />
+      <div>
+        <p class="eyebrow">For clinicians</p>
+        <h2>Clinical Supervision</h2>
+        <p>Working toward your Illinois LCSW or LCPC? Bring the questions that stay with you after a session. We’ll look at your clinical decisions together and talk through what to try next.</p>
+        <a class="link" href={supervision}>Supervision for LSWs & LPCs <ArrowRight size={18} /></a>
+      </div>
+    </section>
+    <section>
+      <Illustration type="sunrise" />
+      <div>
+        <p class="eyebrow">For clients</p>
+        <h2>Individual & Couples Therapy</h2>
+        <p>If anxiety, OCD, past trauma, or a recurring conflict is getting in the way of daily life, we’ll work together to understand what’s happening and find ways to respond differently.</p>
+        <a class="link" href={therapy}>My approach to therapy <ArrowRight size={18} /></a>
+      </div>
+    </section>
+  </div>
+  <section class="sage">
+    <div class="page split section">
+      <div>
+        <p class="eyebrow">Meet Lexie</p>
+        <h2>What it’s like to<br /> work with <em>me</em></h2>
+        <a class="link" href="/about/">About Lexie <ArrowRight size={18} /></a>
+      </div>
+      <div class="copy">
+        <p>I want you to feel comfortable telling me when something isn’t working. Whether we’re talking through a decision about a client or a difficult moment in your own life, I’ll ask questions, share what I notice, and make room for your perspective.</p>
+        <p>I’m a Licensed Clinical Social Worker in Illinois and a trained EMDR therapist. I also use exposure and response prevention (ERP) for OCD and have completed Level 1 Training in Gottman Method Couples Therapy.</p>
+        <a class="link" href="/contact/">Get in touch <ArrowUpRight size={18} /></a>
+      </div>
+    </div>
+  </section>
+</Site>
+<style>
+  .hero {
+    display: grid; align-items: center; grid-template-columns: 60% 40%;
+    padding-block: clamp(64px,5.55vw,90px);
+  }
+  h1 { font-size: clamp(46px,5.32vw,79px); line-height: 1.06; }
+  h1 em { white-space: nowrap; }
+  .hero .eyebrow { margin-bottom: 29px; }
+  .lead { font-size: clamp(17px,1.32vw,21px); line-height: 1.62; margin-top: 22px; width: 84%; max-width: 53ch; }
+  .paths { display: grid; grid-template-columns: 1fr 1fr; padding-block: clamp(52px,4.85vw,80px); }
+  .paths section { display: flex; align-items: flex-start; gap: clamp(20px,2vw,32px); padding: 9px 3.7vw 9px 0; }
+  .paths section + section { border-left: 1px solid var(--rule); padding: 9px 0 9px 3.7vw; }
+  .paths .eyebrow { margin-bottom: 14px; }
+  .paths .eyebrow::before { display: none; }
+  .paths h2 { font-size: clamp(31px,2.5vw,42px); margin-bottom: 15px; }
+  .paths p:not(.eyebrow) { color: #41564e; }
+  .paths :global(svg:first-child) { flex-shrink: 0; }
+  @media (max-width: 1050px) {
+    .paths section { flex-direction: column; }
+    .lead { width: 93%; }
+    .actions { gap: 10px; }
+    .actions a { padding-inline: 18px; gap: 10px; }
+  }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; gap: 50px; padding-block: 53px; text-align: center; }
+    .hero .eyebrow, .actions { justify-content: center; }
+    .hero .eyebrow { margin-bottom: 22px; }
+    .hero .eyebrow::before { display: none; }
+    h1 { font-size: clamp(34px,9.4vw,63px); }
+    .lead { margin-inline: auto; width: 100%; font-size: 16px; margin-top: 18px; }
+    .paths { grid-template-columns: 1fr; gap: 32px; padding-block: 44px; }
+    .paths section { padding: 0; }
+    .paths section + section { padding: 34px 0 0; border: 0; border-top: 1px solid var(--rule); }
+  }
+  @media (max-width: 500px) {
+    .actions { gap: 8px; }
+    .actions a { font-size: 14px; padding-inline: 9px; gap: 5px; }
+    .actions :global(svg) { width: 16px; }
+  }
+  @media (max-width: 374px) {
+    .actions a { width: 100%; }
+  }
+</style>

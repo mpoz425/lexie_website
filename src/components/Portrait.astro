@@ -1,0 +1,32 @@
+---
+import '@fontsource/allison/latin-400.css';
+---
+<div class="portrait">
+  <img
+    src="/lexie.webp" srcset="/lexie-small.webp 540w, /lexie.webp 960w"
+    sizes="(max-width: 820px) 290px, (max-width: 1500px) 30vw, 445px"
+    width="960" height="1200" fetchpriority="high"
+    alt="Lexie Martin-Browne seated in her Chicago therapy office"
+  />
+  <span aria-hidden="true">Lexie Martin-Browne</span>
+</div>
+<style>
+  .portrait {
+    position: relative; width: min(100%, 30vw, 445px); margin-inline: auto;
+    border-radius: 50% 50% 8px 8px / 40% 40% 8px 8px;
+    container-type: inline-size;
+  }
+  .portrait::before, .portrait::after { content: ''; position: absolute; border-radius: inherit; }
+  .portrait::before { inset: -11px; border: 1px solid #edd4a799; }
+  .portrait::after { inset: 0; background: linear-gradient(transparent 68%, #12261e91); }
+  img { width: 100%; height: auto; border-radius: inherit; }
+  span {
+    position: absolute; inset: auto 0 4%; color: #fff9e9; z-index: 1; text-align: center;
+    line-height: 1; font-family: Allison, cursive; font-size: 13.5cqw; transform: rotate(-5deg);
+    text-shadow: 0 1px 8px #1d2019ad;
+  }
+  @media (max-width: 820px) {
+    .portrait { width: min(80%, 290px); }
+    .portrait::before { inset: -8px; }
+  }
+</style>

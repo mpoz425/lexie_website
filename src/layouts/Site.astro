@@ -1,0 +1,178 @@
+---
+import { ArrowUpRight, Menu, X } from '@lucide/astro';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/dm-sans';
+import '../styles/site.css';
+import { navigation, practice, supervision, therapy } from '../practice';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+const portrait = new URL('/lexie.webp', Astro.site).href;
+const url = Astro.site!.href;
+const business = `${url}#practice`;
+const person = `${url}#lexie`;
+const services = [
+  { path: supervision, name: 'Illinois clinical supervision for LSWs and LPCs' },
+  { path: therapy, name: 'Individual and couples therapy' },
+];
+const graph = [
+  {
+    '@type': 'LocalBusiness', '@id': business, name: practice.name, url,
+    telephone: practice.tel, email: practice.email, image: portrait,
+    address: {
+      '@type': 'PostalAddress', streetAddress: practice.street, addressLocality: practice.city,
+      addressRegion: practice.state, postalCode: practice.zip, addressCountry: 'US',
+    },
+  },
+  {
+    '@type': 'Person', '@id': person, name: 'Lexie Martin-Browne',
+    jobTitle: 'Licensed Clinical Social Worker', honorificSuffix: 'LCSW',
+    url: new URL('/about/', url).href, image: portrait, worksFor: { '@id': business },
+  },
+  ...services.filter(service => path === '/' || path === service.path).map(service => ({
+    '@type': 'Service', name: service.name, url: new URL(service.path, url).href,
+    provider: { '@id': person }, areaServed: { '@type': 'State', name: 'Illinois' },
+  })),
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/pines.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={portrait} />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context':'https://schema.org', '@graph':graph })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/">
+          <img src="/pines.svg" alt="" width="54" height="53" />
+          <span>Lexie Martin-Browne<span class="suffix"><span>, </span>LCSW</span></span>
+        </a>
+        <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+          <Menu /><X />
+        </button>
+        <nav id="nav" aria-label="Main">
+          {navigation.map(({url, label}) => (
+            <a href={url} aria-current={path === url ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+        <a class="button contact" href="/contact/">Get in touch <ArrowUpRight size={18} /></a>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap footer-grid">
+        <div>
+          <a href="/" class="wordmark">{practice.name}</a>
+          <address>{practice.street}<br />{practice.city}, {practice.state} {practice.zip}</address>
+        </div>
+        <div>
+          <a href={supervision}>Clinical supervision in Illinois</a>
+          <a href={therapy}>Individual & couples therapy</a>
+          <a href="/fees-insurance/">Fees & insurance</a>
+        </div>
+        <div>
+          <a href="/contact/">Contact & directions</a>
+          <a href={`mailto:${practice.email}`}>{practice.email}</a>
+          <a href={`tel:${practice.tel}`}>{practice.phone}</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('.menu')!;
+      const nav = document.querySelector<HTMLElement>('#nav')!;
+      const toggle = (open: boolean) => menu.setAttribute('aria-expanded', String(open));
+      menu.classList.add('ready');
+      menu.addEventListener('click', () => toggle(menu.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          toggle(false);
+          menu.focus();
+        }
+      });
+      function closeOutside(event: Event) {
+        const target = event.target as Node;
+        if (!menu.contains(target) && !nav.contains(target)) toggle(false);
+      }
+      document.addEventListener('click', closeOutside);
+      document.addEventListener('focusin', closeOutside);
+    </script>
+  </body>
+</html>
+<style>
+  header { position: relative; z-index: 2; }
+  .bar, .brand, nav { display: flex; align-items: center; }
+  .bar { min-height: 94px; justify-content: space-between; gap: 20px; }
+  .brand { gap: 13px; }
+  .brand, .wordmark { font: 500 clamp(22px,1.9vw,30px)/1.05 var(--serif); letter-spacing: -.038em; }
+  .brand > span { margin-top: 7px; }
+  .suffix { font-size: .72em; letter-spacing: 0; }
+  nav { gap: clamp(18px,2.25vw,40px); font-size: clamp(14px,1.05vw,17px); font-weight: 500; }
+  nav a { position: relative; padding-block: 12px; }
+  nav a::after {
+    content: ''; position: absolute; inset: auto 0 5px; height: 1px; background: currentColor;
+    transform: scaleX(0); transition: transform .22s; transform-origin: left;
+  }
+  nav a:is([aria-current],:hover)::after { transform: scaleX(1); }
+  .contact { min-height: 47px; padding: 0 23px; gap: 14px; }
+  .menu { display: none; background: transparent; border: none; color: inherit; padding: 10px; cursor: pointer; }
+  .menu[aria-expanded=false] svg:last-child, .menu[aria-expanded=true] svg:first-child { display: none; }
+  footer { background: var(--pine); color: var(--cream); }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 34px; padding-block: 56px; font-size: 15px; }
+  footer a { display: block; width: fit-content; margin-bottom: 7px; }
+  footer a:hover { text-decoration: underline; }
+  address { font-style: normal; color: #d1dcd6; }
+  @media (max-width: 1100px) {
+    .bar { gap: 10px; min-height: 80px; flex-wrap: wrap; }
+    .menu.ready { display: flex; order: 3; margin-right: -10px; }
+    .contact { margin-left: auto; font-size: 14px; }
+    nav { order: 4; flex-basis: 100%; justify-content: center; }
+    .menu.ready + nav {
+      position: absolute; inset: 100% 0 auto; align-items: stretch; flex-direction: column;
+      background-color: var(--cream); padding: 10px 6% 28px; gap: 3px; font-size: 17px;
+      box-shadow: 0 20px 20px #10251c18;
+    }
+    nav a { align-self: flex-start; }
+    .menu.ready[aria-expanded=false] + nav { display: none; }
+  }
+  @media (max-width: 820px) {
+    .footer-grid { grid-template-columns: 1fr; gap: 18px; padding-block: 42px; }
+  }
+  @media (max-width: 620px) {
+    .bar { min-height: 74px; gap: 5px; }
+    .brand { font-size: clamp(16px,4.45vw,22px); gap: 6px; }
+    .brand img { width: 34px; height: auto; }
+    .suffix { display: block; margin-top: 3px; font-size: 11px; letter-spacing: .13em; }
+    .suffix span { display: none; }
+    .contact { min-height: 41px; padding: 0 13px; gap: 5px; font-size: 13px; }
+    nav { flex-wrap: wrap; gap: 0 18px; }
+  }
+  @media (max-width: 410px) {
+    .contact svg { display: none; }
+    .contact { padding: 0 10px; }
+    .brand img { width: 29px; }
+    .menu { padding-inline: 6px; margin-right: -6px; }
+  }
+  @media (max-width: 360px) {
+    .bar { width: 94%; }
+    .brand img { display: none; }
+    .contact { font-size: 12px; }
+  }
+</style>
