@@ -9,7 +9,7 @@ const locality = `${city}, ${state} ${zip}`;
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${street}, ${locality}`)}`;
 const topics = [
   { key: 'general', label: 'General', hint: 'Tell me how to reach you and what you’d like to ask.' },
-  { key: 'supervision', label: 'Clinical supervision', hint: 'Share your current credential, the license you’re pursuing, your work setting, and your preferred start date.' },
+  { key: 'supervision', label: 'Clinical supervision', hint: 'Let me know which license you hold, where you work and when you’d like to start.' },
   { key: 'therapy', label: 'Therapy', hint: 'Let me know if you’re looking for individual or couples therapy and whether you prefer the Chicago office or telehealth.' },
 ];
 ---
@@ -17,14 +17,12 @@ const topics = [
   title="Contact Lexie Martin-Browne, LCSW | Ravenswood, Chicago"
   description="Contact Lexie about therapy or Illinois clinical supervision by phone or email. Find directions to the Ravenswood office in Chicago."
 >
-  <Intro label="Contact Lexie">
-    <Fragment slot="title">Get in <em>touch</em></Fragment>
-    Call or email me to ask about availability, fees, or whether we might be a good fit. You don’t need to have everything figured out before you reach out.
+  <Intro title="Contact Lexie">
+    Call or email me to ask about fees, current openings or how to schedule a first appointment.
   </Intro>
   <div class="section page contact-grid">
     <section>
-      <p class="eyebrow">Start a conversation</p>
-      <h2>How can I help?</h2>
+      <h2>Email or phone</h2>
       <fieldset>
         <legend>Choose a topic for your email</legend>
         {topics.map(({ key, label }) => (
@@ -37,9 +35,9 @@ const topics = [
       <div aria-live="polite">
         {topics.map(({ key, label, hint }) => (
           <div class={`choice ${key}`}>
-            <p>{hint} Please leave out sensitive health details and any identifying information about clients.</p>
+            <p>{hint} Please don’t email private health information or details that could identify a client.</p>
             <a class="button" href={`mailto:${email}?subject=${encodeURIComponent(label+' inquiry')}`}>
-              <Mail size={18} /> Email Lexie <ArrowUpRight size={18} />
+              <Mail size={18} /> Email Lexie
             </a>
           </div>
         ))}
@@ -48,8 +46,7 @@ const topics = [
       <a class="link" href={`tel:${tel}`}><Phone size={18} />{phone}</a>
     </section>
     <section class="office">
-      <p class="eyebrow">Chicago office</p>
-      <h2>Ravenswood</h2>
+      <h2>Ravenswood office</h2>
       <p>{street}<br />{locality}</p>
       <p>The office is just north of Irving Park Road on Ravenswood Avenue, about a five-minute walk from the Irving Park Brown Line station.</p>
       <a class="link" href={directions}>Get directions <ArrowUpRight size={18} /></a>
@@ -72,10 +69,10 @@ const topics = [
   legend { padding: 0 0 12px; }
   label { position: relative; }
   input { position: absolute; opacity: 0; }
-  input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 3px; }
-  label span { display: block; padding: 10px 17px; border: 1px solid var(--rule); border-radius: 30px; cursor: pointer; font-size: 15px; }
-  label:hover span { border-color: var(--green); }
-  input:checked + span { background: var(--green); border-color: var(--green); color: var(--cream); }
+  input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 3px; }
+  label span { display: block; padding: 10px 17px; border: 1px solid var(--rule); border-radius: 9px; cursor: pointer; font-size: 15px; }
+  label:hover span { border-color: var(--blue); }
+  input:checked + span { background: var(--blue); border-color: var(--blue); color: white; }
   .choice { display: none; }
   section:has([value=general]:checked) .general,
   section:has([value=supervision]:checked) .supervision,

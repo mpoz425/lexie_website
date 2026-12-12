@@ -1,7 +1,6 @@
 ---
-import { ArrowUpRight, Menu, X } from '@lucide/astro';
+import { Menu, X } from '@lucide/astro';
 import '@fontsource-variable/newsreader';
-import '@fontsource-variable/newsreader/wght-italic.css';
 import '@fontsource-variable/dm-sans';
 import '../styles/site.css';
 import { navigation, practice, supervision, therapy } from '../practice';
@@ -49,7 +48,7 @@ const graph = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/pines.svg" />
+    <link rel="icon" type="image/svg+xml" href="/waves.svg" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -62,7 +61,7 @@ const graph = [
     <header>
       <div class="wrap bar">
         <a class="brand" href="/">
-          <img src="/pines.svg" alt="" width="54" height="53" />
+          <img src="/waves.svg" alt="" width="46" height="41" />
           <span>Lexie Martin-Browne<span class="suffix"><span>, </span>LCSW</span></span>
         </a>
         <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu">
@@ -73,7 +72,7 @@ const graph = [
             <a href={url} aria-current={path === url ? 'page' : undefined}>{label}</a>
           ))}
         </nav>
-        <a class="button contact" href="/contact/">Get in touch <ArrowUpRight size={18} /></a>
+        <a class="button contact" href="/contact/">Contact</a>
       </div>
     </header>
     <main id="main"><slot /></main>
@@ -134,11 +133,11 @@ const graph = [
   .contact { min-height: 47px; padding: 0 23px; gap: 14px; }
   .menu { display: none; background: transparent; border: none; color: inherit; padding: 10px; cursor: pointer; }
   .menu[aria-expanded=false] svg:last-child, .menu[aria-expanded=true] svg:first-child { display: none; }
-  footer { background: var(--pine); color: var(--cream); }
+  footer { background: var(--navy); color: white; }
   .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 34px; padding-block: 56px; font-size: 15px; }
   footer a { display: block; width: fit-content; margin-bottom: 7px; }
   footer a:hover { text-decoration: underline; }
-  address { font-style: normal; color: #d1dcd6; }
+  address { font-style: normal; color: #d5e5f4; }
   @media (max-width: 1100px) {
     .bar { gap: 10px; min-height: 80px; flex-wrap: wrap; }
     .menu.ready { display: flex; order: 3; margin-right: -10px; }
@@ -146,8 +145,8 @@ const graph = [
     nav { order: 4; flex-basis: 100%; justify-content: center; }
     .menu.ready + nav {
       position: absolute; inset: 100% 0 auto; align-items: stretch; flex-direction: column;
-      background-color: var(--cream); padding: 10px 6% 28px; gap: 3px; font-size: 17px;
-      box-shadow: 0 20px 20px #10251c18;
+      background-color: white; padding: 10px 6% 28px; gap: 3px; font-size: 17px;
+      box-shadow: 0 20px 20px #18375418;
     }
     nav a { align-self: flex-start; }
     .menu.ready[aria-expanded=false] + nav { display: none; }
@@ -165,7 +164,6 @@ const graph = [
     nav { flex-wrap: wrap; gap: 0 18px; }
   }
   @media (max-width: 410px) {
-    .contact svg { display: none; }
     .contact { padding: 0 10px; }
     .brand img { width: 29px; }
     .menu { padding-inline: 6px; margin-right: -6px; }

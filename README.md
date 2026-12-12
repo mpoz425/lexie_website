@@ -17,7 +17,7 @@ Deploy `dist/` to a static host with directory indexes. Confirm the `site` origi
 ### Design principles
 
 - **One practice, two ways in.** The [original home](https://www.martinbrownelcsw.com/home) leads with Lexie's portrait and personal welcome. Keep that human introduction, but name both services before asking the visitor to read a bio. Give supervision the first, filled action and therapy the adjacent action. Keep both visible without a menu, timed slide, or quiz.
-- **Recognizable, easier to read.** Retain the original pine `#12261E` and the woodland theme. Use evergreen `#1C4237` for type and buttons, warm paper `#FAF8F1` for reading, sage `#E6ECE4` for section changes, and gold `#EDD4A7` on dark surfaces. Newsreader carries the original serif character, DM Sans handles body text and controls, and Allison is reserved for a decorative name treatment.
+- **Use a quiet blue palette.** Pair navy `#183754` headings with blue `#285C89` controls, white reading areas and pale blue `#EFF6FB` sections. Use upright Newsreader for headings and DM Sans for body text and controls. Keep the portrait free of text and let the headings describe the services directly.
 - **Demonstrate clinical fit.** Use real training, a verifiable license number, and examples of clinical questions. Distinguish EMDR training and Gottman Level 1 from certification. Never imply a caseload, number of supervisees, success rate, guaranteed hours, or available appointment without confirmation.
 - **Keep interactions low-pressure.** Use direct links, keyboard-friendly disclosures and topic-specific email prompts. Don't collect clinical details, transmit topic selections to analytics, or use pop-ups, autoplay, or retargeting.
 
@@ -45,4 +45,4 @@ Keep one substantial supervision page until the two professions have enough dist
 
 ### Source notes
 
-Practice details and portrait come from the existing site, including [services](https://www.martinbrownelcsw.com/services) and [fees](https://www.martinbrownelcsw.com/fees-insurance). The draft biography also draws on Lexie's [professional history](https://www.linkedin.com/in/lexie-martin-browne-msw-lcsw-1b0313143) and [Psychology Today profile](https://www.psychologytoday.com/us/therapists/lexie-martin-browne-chicago-il/868556). The new [forest photo](https://images.unsplash.com/photo-1542273917363-3b1817f69a2d) is from [Unsplash](https://unsplash.com/license).
+Practice details and portrait come from the existing site, including [services](https://www.martinbrownelcsw.com/services) and [fees](https://www.martinbrownelcsw.com/fees-insurance). The draft biography also draws on Lexie's [professional history](https://www.linkedin.com/in/lexie-martin-browne-msw-lcsw-1b0313143) and [Psychology Today profile](https://www.psychologytoday.com/us/therapists/lexie-martin-browne-chicago-il/868556). The [water texture](https://images.unsplash.com/photo-1518837695005-2083093ee35b) is from [Unsplash](https://unsplash.com/license).
