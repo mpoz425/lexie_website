@@ -31,7 +31,8 @@ import { practice } from '../practice';
       <select id="reply" name="Preferred reply" required>
         <option value="">Choose a method</option>
         <option>Email</option>
-        <option>Phone</option>
+        <option>Text message</option>
+        <option>Phone call</option>
       </select>
     </label>
     <label>
@@ -121,7 +122,7 @@ import { practice } from '../practice';
     therapy.hidden = therapy.querySelector('select')!.disabled = topic.value !== 'therapy';
     start.hidden = start.querySelector('select')!.disabled = supervision.hidden && therapy.hidden;
     start.classList.toggle('wide', !supervision.hidden);
-    phone.required = reply.value === 'Phone';
+    phone.required = reply.value === 'Text message' || reply.value === 'Phone call';
     message.required = topic.value === 'general';
     if (!message.required) message.setCustomValidity('');
     form.querySelector<HTMLElement>('#phone-note')!.hidden = phone.required;
