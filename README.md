@@ -1,5 +1,33 @@
 # Lexie Martin-Browne, LCSW
 
+## Edit the website
+
+**[Open the website editor](https://app.pagescms.org/github/mpoz425/lexie_website/main/)** or choose a shortcut below. Sign in with GitHub, then edit the labeled fields. You don't need to edit code.
+
+| I want to change… | Open |
+| --- | --- |
+| Office address, map, phone, name, credentials or portrait | [Office & photo](https://app.pagescms.org/github/mpoz425/lexie_website/main/file/practice) |
+| Welcome text and service summaries | [Home](https://app.pagescms.org/github/mpoz425/lexie_website/main/file/home) |
+| Bio, license number, education or training | [About Me](https://app.pagescms.org/github/mpoz425/lexie_website/main/file/about) |
+| Individual or group supervision, license requirements or FAQs | [Clinical Supervision](https://app.pagescms.org/github/mpoz425/lexie_website/main/file/supervision) |
+| Who I work with or therapy approaches | [Therapy](https://app.pagescms.org/github/mpoz425/lexie_website/main/file/therapy) |
+| Session price, length or accepted insurance | [Fees & Insurance](https://app.pagescms.org/github/mpoz425/lexie_website/main/file/fees) |
+| Contact introduction, button or thank-you message | [Contact](https://app.pagescms.org/github/mpoz425/lexie_website/main/file/contact) |
+
+**Before you save:** Treat everything here as public, including uploaded photos. Never include client information or inquiry messages. To replace the portrait, upload a new photo in **Office & photo**, select it and update its description. Don't delete the current photo first.
+
+**Save publishes your change** to GitHub's `main` branch. If Vercel is connected to `main` with automatic deployments enabled, the website updates after the build finishes. Refresh the page and check your change. To correct a mistake, edit and save again. For older wording, open the relevant [content file](content/) on GitHub and select **History**.
+
+### One-time setup for the repository owner
+
+1. [Sign in to Pages CMS](https://app.pagescms.org/) with GitHub. Install the Pages CMS GitHub App for **only** `mpoz425/lexie_website`.
+2. Open `lexie_website` on `main`. The editor reads [`.pages.yml`](.pages.yml) automatically. Open **Home** and check the existing text.
+3. Accounts with GitHub write access can sign in directly. For someone who only edits content, use **Collaborators** in Pages CMS to invite them by email instead of granting repository write access. Share the editor link above.
+
+The CMS needs no Vercel secrets. Inquiry delivery, form validation and email credentials stay outside the editor.
+
+## Development
+
 Astro site for a Chicago therapy and clinical supervision practice. The six public pages are prerendered; `/api/contact/` runs as a Vercel function. Use Node 22.23.4+ and npm 9.6.5+.
 
 ```sh
@@ -43,7 +71,7 @@ Keep one substantial supervision page until the two professions have enough dist
 
 ### Before publication
 
-1. Get Lexie's approval of the first-person copy, education, work history, license, portrait use, individual fee and insurance list. Check that directory listings and directions match the new office address in `src/practice.ts`.
+1. Get Lexie's approval of the first-person copy, education, work history, license, portrait use, individual fee and insurance list. Check that directory listings and directions match the office address in `content/practice.json`.
 2. Ask Lexie for fees, openings, virtual/in-person options, documentation process and employer coordination requirements for individual and group supervision. Publish confirmed specifics in place of the inquiry-only FAQ. Do not infer these from therapy policies.
 3. Review current [social work rules](https://ilga.gov/commission/jcar/admincode/068/068014700000200R.html), [counseling rules](https://www.ilga.gov/commission/jcar/admincode/068/068013750B01300R.html), and [IDFPR license status](https://idfpr.illinois.gov/checklicense.html). Recheck when requirements change.
 4. Configure permanent host redirects from `/home` and `/home/` to `/`, and normalize the existing `/services`, `/fees-insurance` and `/contact` paths to their slash variants. Astro includes a static `/home/` fallback. Check old links, canonical URLs, mobile navigation, the two contact paths, and the live sitemap after DNS cutover.

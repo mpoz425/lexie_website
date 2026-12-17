@@ -2,44 +2,35 @@
 import { ArrowRight } from '@lucide/astro';
 import Site from '../layouts/Site.astro';
 import Intro from '../components/Intro.astro';
-import { supervision } from '../practice';
+import RichText from '../components/RichText.astro';
+import therapy from '../../content/therapy.json';
 ---
-<Site
-  title="Individual Therapy in Chicago, IL | Lexie Martin-Browne, LCSW"
-  description="Lexie Martin-Browne, LCSW, offers individual therapy for adults in Chicago and online across Illinois. Her specialties include anxiety, trauma, PTSD and OCD."
->
-  <Intro title="Individual therapy for adults" action="Ask about therapy" href="/contact/#therapy">
-    I see adults at my Chicago office and online throughout Illinois. At our first session, we’ll talk about what prompted you to reach out and what you’d like to change.
+<Site {...therapy.seo}>
+  <Intro title={therapy.heading} action={therapy.button} href="/contact/#therapy">
+    {therapy.intro}
   </Intro>
   <section class="section page split">
     <div>
-      <h2>Who I work with</h2>
-      <a class="link" href="/fees-insurance/">Session fees & insurance <ArrowRight size={18} /></a>
+      <h2>{therapy.clients.heading}</h2>
+      <a class="link" href="/fees-insurance/">{therapy.clients.link} <ArrowRight size={18} /></a>
     </div>
     <div class="copy">
-      <p>I specialize in anxiety, OCD and trauma, including PTSD and complex PTSD. I also see people for depression, low self-esteem, relationship problems and difficulty adjusting to changes in their lives.</p>
-      <p>Some of my clients are therapists themselves. If you’re looking for help with your clinical work, I offer <a href={supervision}>supervision and consultation</a> separately.</p>
+      <RichText text={therapy.clients.text} />
     </div>
   </section>
   <section class="tint">
     <div class="section page split">
       <div>
-        <h2>Approaches I use</h2>
-        <a class="link" href="/contact/#therapy">Contact me <ArrowRight size={18} /></a>
+        <h2>{therapy.approachesHeading}</h2>
+        <a class="link" href="/contact/#therapy">{therapy.contact} <ArrowRight size={18} /></a>
       </div>
       <div>
-        <details open>
-          <summary>Relational & attachment-based therapy</summary>
-          <p>We’ll talk about how past relationships affect what you expect from people today. If it’s hard to tell someone what you need, we can practice that in our sessions.</p>
-        </details>
-        <details>
-          <summary>EMDR for trauma and distress</summary>
-          <p>I’m trained in Eye Movement Desensitization and Reprocessing (EMDR). It can help when memories of a past event still cause distress. I’ll explain what a session involves so you can decide whether you’d like to try it.</p>
-        </details>
-        <details>
-          <summary>Exposure and response prevention (ERP) for OCD</summary>
-          <p>We’ll identify situations that trigger the urge to perform a ritual or ask for reassurance. Then we’ll practice facing those situations gradually without acting on the urge.</p>
-        </details>
+        {therapy.approaches.map(({heading, text}, index) => (
+          <details open={index === 0}>
+            <summary>{heading}</summary>
+            <RichText text={text} />
+          </details>
+        ))}
       </div>
     </div>
   </section>

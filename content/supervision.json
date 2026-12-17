@@ -1,0 +1,50 @@
+{
+  "heading": "Clinical supervision in Illinois",
+  "intro": "I offer individual and group clinical supervision for Illinois LSWs and LPCs working toward independent licensure. I also offer consultation if you’d like a second opinion on a case.",
+  "button": "Ask about supervision",
+  "requirements": "Supervision requirements",
+  "socialWork": {
+    "heading": "LSW to LCSW",
+    "text": "Illinois requires licensed social workers to meet with an LCSW for an average of at least four hours a month to discuss cases and treatment.",
+    "link": "Illinois social work requirements"
+  },
+  "counseling": {
+    "heading": "LPC to LCPC",
+    "text": "In Illinois, an LCSW can supervise a licensed professional counselor. You’ll need ongoing clinical oversight and at least one hour of face-to-face supervision each week to review counseling and case management.",
+    "link": "Illinois counseling requirements"
+  },
+  "note": "Before counting hours, check the full requirements with the Illinois Department of Financial and Professional Regulation and your employer.",
+  "formats": {
+    "heading": "Individual or group supervision?",
+    "text": "In individual supervision, we meet one-on-one. We can spend the session on a case you’re finding difficult, review what you’ve tried and talk through your next steps.\n\nIn group supervision, you’ll discuss cases with me and other clinicians. You’ll hear how others approach similar situations and have a chance to ask questions about their decisions.",
+    "link": "My clinical background"
+  },
+  "faqHeading": "Common questions",
+  "questions": [
+    {
+      "question": "What kinds of cases can we discuss?",
+      "answer": "My clinical work includes OCD, anxiety and complex trauma. For example, if a client with OCD keeps asking for reassurance, we can discuss how to respond without reinforcing the compulsion."
+    },
+    {
+      "question": "Can I work with a supervisor outside my workplace?",
+      "answer": "Yes. Illinois allows both social workers and counselors to hire an outside supervisor. Check with your employer first so we can agree on oversight and how to protect client privacy."
+    },
+    {
+      "question": "Is consultation the same as supervision?",
+      "answer": "No. A consultation is a discussion about a clinical question. You need a formal supervision arrangement to count hours toward licensure."
+    },
+    {
+      "question": "How much does supervision cost?",
+      "answer": "[Contact me](/contact/#supervision) for current rates, meeting options and availability. The therapy fees listed on this site don’t apply to supervision."
+    },
+    {
+      "question": "What should I include in my first message?",
+      "answer": "Let me know which license you hold, when you’d like to start and whether you’re interested in individual supervision, group supervision or both. Please don’t include any details that could identify a client."
+    }
+  ],
+  "contact": "Contact me",
+  "seo": {
+    "title": "Illinois Clinical Supervision for LSWs & LPCs | Lexie Martin-Browne, LCSW",
+    "description": "Individual and group clinical supervision for Illinois LSWs and LPCs with Lexie Martin-Browne, LCSW. Compare LCSW and LCPC requirements and ask about openings."
+  }
+}

@@ -2,37 +2,26 @@
 import { ArrowRight } from '@lucide/astro';
 import Intro from '../components/Intro.astro';
 import Site from '../layouts/Site.astro';
-import { supervision } from '../practice';
+import RichText from '../components/RichText.astro';
+import fees from '../../content/fees.json';
+const price = fees.fee.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: Number.isInteger(fees.fee) ? 0 : 2 });
 ---
-<Site
-  title="Therapy Fees & Insurance | Lexie Martin-Browne, LCSW | Chicago"
-  description="Check individual therapy fees, accepted insurance plans, sliding scale options, and out-of-network billing for Chicago and Illinois telehealth sessions."
->
-  <Intro title="Fees and insurance">
-    A 53-minute individual therapy session costs $175, in person or online.
+<Site {...fees.seo}>
+  <Intro title={fees.heading}>
+    A {fees.minutes}-minute individual therapy session costs {price}, in person or online.
   </Intro>
   <section class="section page split">
     <div>
-      <h2>Paying for therapy</h2>
-      <a class="link" href="/contact/#therapy">Ask a billing question <ArrowRight size={18} /></a>
+      <h2>{fees.payment}</h2>
+      <a class="link" href="/contact/#therapy">{fees.button} <ArrowRight size={18} /></a>
     </div>
     <div>
-      <article class="copy">
-        <h3>Insurance I accept</h3>
-        <p>I accept Blue Cross Blue Shield PPO plans (including Anthem Blue Cross) and Aetna PPO plans. Before your first visit, ask your insurer whether I’m in network and what you’ll owe per session.</p>
-      </article>
-      <article class="copy">
-        <h3>Out-of-network benefits & sliding scale</h3>
-        <p>If I’m out of network, I can give you an itemized receipt called a superbill to submit to your insurer for possible reimbursement. If you’re uninsured or I’m out of network, ask whether a reduced fee is available.</p>
-      </article>
-      <article class="copy">
-        <h3>Good Faith Estimate</h3>
-        <p>If you’re uninsured or paying for care without using insurance, you have the right to a Good Faith Estimate of expected charges. Learn more at <a href="https://www.cms.gov/nosurprises">CMS.gov</a> or call <a href="tel:+18009853059">800-985-3059</a>.</p>
-      </article>
-      <article class="copy">
-        <h3>Supervision fees</h3>
-        <p>I bill separately for <a href={supervision}>individual and group clinical supervision</a>. Please <a href="/contact/#supervision">contact me for rates</a>.</p>
-      </article>
+      {fees.sections.map(({heading, text}) => (
+        <article class="copy">
+          <h3>{heading}</h3>
+          <RichText text={text} />
+        </article>
+      ))}
     </div>
   </section>
 </Site>

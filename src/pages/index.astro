@@ -2,20 +2,19 @@
 import { ArrowRight } from '@lucide/astro';
 import Site from '../layouts/Site.astro';
 import Portrait from '../components/Portrait.astro';
+import RichText from '../components/RichText.astro';
+import home from '../../content/home.json';
 import { supervision, therapy } from '../practice';
 ---
-<Site
-  title="Chicago Therapy & Illinois Clinical Supervision | Lexie Martin-Browne, LCSW"
-  description="Lexie Martin-Browne, LCSW, offers individual and group clinical supervision for Illinois LSWs and LPCs and therapy for adults in Chicago and online."
->
+<Site {...home.seo}>
   <section class="banner">
     <div class="hero page">
       <div>
-        <h1>Therapy and clinical<br /> supervision in Illinois</h1>
-        <p class="lead">I’m Lexie, a licensed clinical social worker in Chicago. I offer individual and group clinical supervision for LSWs and LPCs, as well as individual therapy for adults.</p>
+        <h1>{home.heading}</h1>
+        <p class="lead">{home.intro}</p>
         <div class="actions">
-          <a class="button" href={supervision}>Clinical supervision <ArrowRight size={19} /></a>
-          <a class="button outline" href={therapy}>Therapy <ArrowRight size={19} /></a>
+          <a class="button" href={supervision}>{home.supervision.button} <ArrowRight size={19} /></a>
+          <a class="button outline" href={therapy}>{home.therapy.button} <ArrowRight size={19} /></a>
         </div>
       </div>
       <Portrait />
@@ -23,26 +22,25 @@ import { supervision, therapy } from '../practice';
   </section>
   <div class="paths page">
     <section class="copy">
-      <h2>Supervision for LSWs and LPCs</h2>
-      <p>If you’re working toward your Illinois LCSW or LCPC, you can meet with me one-on-one or in a group to review cases and discuss treatment decisions.</p>
-      <a class="link" href={supervision}>Illinois supervision requirements <ArrowRight size={18} /></a>
+      <h2>{home.supervision.heading}</h2>
+      <RichText text={home.supervision.text} />
+      <a class="link" href={supervision}>{home.supervision.link} <ArrowRight size={18} /></a>
     </section>
     <section class="copy">
-      <h2>Individual therapy for adults</h2>
-      <p>I specialize in anxiety, OCD and trauma. I see clients in person at my office on West Belmont Avenue in Chicago and online throughout Illinois.</p>
-      <a class="link" href={therapy}>Therapy options <ArrowRight size={18} /></a>
+      <h2>{home.therapy.heading}</h2>
+      <RichText text={home.therapy.text} />
+      <a class="link" href={therapy}>{home.therapy.link} <ArrowRight size={18} /></a>
     </section>
   </div>
   <section class="tint">
     <div class="page split section">
       <div>
-        <h2>About Me</h2>
-        <a class="link" href="/about/">Education and training <ArrowRight size={18} /></a>
+        <h2>{home.about.heading}</h2>
+        <a class="link" href="/about/">{home.about.link} <ArrowRight size={18} /></a>
       </div>
       <div class="copy">
-        <p>Before opening my practice in 2023, I worked in crisis services, case management and outpatient therapy in St. Louis and Chicago.</p>
-        <p>I’m trained in EMDR and use exposure and response prevention (ERP) for OCD.</p>
-        <a class="link" href="/contact/">Contact me <ArrowRight size={18} /></a>
+        <RichText text={home.about.text} />
+        <a class="link" href="/contact/">{home.about.contact} <ArrowRight size={18} /></a>
       </div>
     </div>
   </section>

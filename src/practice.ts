@@ -1,14 +1,13 @@
+import profile from '../content/practice.json' with { type: 'json' };
+
 export const supervision = '/clinical-supervision-illinois/';
 export const therapy = '/services/';
 export const practice = {
-  name: 'Lexie Martin-Browne, LCSW',
+  ...profile,
+  name: `${profile.fullName}, ${profile.credentials}`,
+  tel: `+1${profile.phone.replace(/\D/g, '')}`,
+  // The destination for private inquiries is not an editable website field.
   email: 'lexie@martinbrownelcsw.com',
-  phone: '(224) 616-2173',
-  tel: '+12246162173',
-  street: '1701 West Belmont Avenue',
-  city: 'Chicago',
-  state: 'IL',
-  zip: '60657',
 };
 
 export const navigation = [

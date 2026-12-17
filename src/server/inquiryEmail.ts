@@ -81,7 +81,7 @@ export function inquiryEmail(data: Inquiry) {
           </tr></table>
         </td></tr>
         <tr><td bgcolor="#eff6fb" align="center" style="padding:16px 6%;color:#45617c;font:13px/20px Arial,sans-serif">
-          ${practice.street}, ${practice.city}, ${practice.state} ${practice.zip}
+          ${escapeHtml(`${practice.street}, ${practice.city}, ${practice.state} ${practice.zip}`)}
         </td></tr>
       </table>
     </td></tr>

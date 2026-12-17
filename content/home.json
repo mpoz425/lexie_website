@@ -1,0 +1,26 @@
+{
+  "heading": "Therapy and clinical supervision in Illinois",
+  "intro": "I’m Lexie, a licensed clinical social worker in Chicago. I offer individual and group clinical supervision for LSWs and LPCs, as well as individual therapy for adults.",
+  "supervision": {
+    "button": "Clinical supervision",
+    "heading": "Supervision for LSWs and LPCs",
+    "text": "If you’re working toward your Illinois LCSW or LCPC, you can meet with me one-on-one or in a group to review cases and discuss treatment decisions.",
+    "link": "Illinois supervision requirements"
+  },
+  "therapy": {
+    "button": "Therapy",
+    "heading": "Individual therapy for adults",
+    "text": "I specialize in anxiety, OCD and trauma. I see clients in person at my office on West Belmont Avenue in Chicago and online throughout Illinois.",
+    "link": "Therapy options"
+  },
+  "about": {
+    "heading": "About Me",
+    "link": "Education and training",
+    "text": "Before opening my practice in 2023, I worked in crisis services, case management and outpatient therapy in St. Louis and Chicago.\n\nI’m trained in EMDR and use exposure and response prevention (ERP) for OCD.",
+    "contact": "Contact me"
+  },
+  "seo": {
+    "title": "Chicago Therapy & Illinois Clinical Supervision | Lexie Martin-Browne, LCSW",
+    "description": "Lexie Martin-Browne, LCSW, offers individual and group clinical supervision for Illinois LSWs and LPCs and therapy for adults in Chicago and online."
+  }
+}

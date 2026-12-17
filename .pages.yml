@@ -1,0 +1,242 @@
+settings:
+  config: false
+  content:
+    merge: true
+
+media:
+  label: Portraits
+  input: src/photos
+  output: /photos
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 5MB
+
+components:
+  heading:
+    type: string
+    required: true
+    label: Page heading
+  intro:
+    type: text
+    required: true
+    label: Introduction
+  button:
+    type: string
+    required: true
+    label: Contact button text
+    options: { maxlength: 45 }
+  copy:
+    type: rich-text
+    label: Text
+    required: true
+    options: { switcher: false, media: false }
+  section:
+    type: object
+    required: true
+    fields:
+      - { name: heading, component: heading, label: Heading }
+      - { name: text, component: copy }
+  linkedSection:
+    type: object
+    required: true
+    fields:
+      - { name: heading, component: heading, label: Heading }
+      - { name: text, component: copy }
+      - { name: link, type: string, required: true, label: Link text }
+  homeService:
+    type: object
+    required: true
+    fields:
+      - { name: button, component: button, label: Button at the top of the page }
+      - { name: heading, component: heading, label: Section heading }
+      - { name: text, component: copy }
+      - { name: link, type: string, required: true, label: Link below the text }
+  seo:
+    type: object
+    required: true
+    label: Search results and shared links
+    description: You can leave these as they are for most edits.
+    fields:
+      - { name: title, type: string, required: true, label: Page title }
+      - { name: description, type: text, required: true, label: Short summary }
+
+content:
+  - name: home
+    label: Home
+    type: file
+    path: content/home.json
+    operations: false
+    fields:
+      - { name: heading, component: heading }
+      - { name: intro, component: intro }
+      - { name: supervision, component: homeService, label: Clinical supervision }
+      - { name: therapy, component: homeService, label: Individual therapy }
+      - name: about
+        label: About Me
+        type: object
+        required: true
+        fields:
+          - { name: heading, component: heading, label: Heading }
+          - { name: link, type: string, required: true, label: Link to About Me }
+          - { name: text, component: copy }
+          - { name: contact, component: button, label: Link to Contact }
+      - { name: seo, component: seo }
+
+  - name: about
+    label: About Me
+    type: file
+    path: content/about.json
+    operations: false
+    fields:
+      - { name: heading, component: heading }
+      - { name: intro, component: copy, label: Introduction beside the photo }
+      - { name: contact, component: button }
+      - { name: background, component: heading, label: Background section heading }
+      - name: license
+        type: string
+        label: License type and number
+        description: This text links to the Illinois license lookup.
+        required: true
+      - { name: education, component: section, label: Education and experience }
+      - { name: training, component: linkedSection, label: Clinical training }
+      - { name: supervision, component: linkedSection, label: Supervision and consultation }
+      - { name: seo, component: seo }
+
+  - name: therapy
+    label: Therapy
+    type: file
+    path: content/therapy.json
+    operations: false
+    fields:
+      - { name: heading, component: heading }
+      - { name: intro, component: intro }
+      - { name: button, component: button }
+      - { name: clients, component: linkedSection, label: Who I work with }
+      - { name: approachesHeading, component: heading, label: Approaches section heading }
+      - name: approaches
+        component: section
+        label: Therapy approaches
+        description: The first approach is expanded when visitors open the page.
+        list:
+          min: 1
+          collapsible: { collapsed: true, summary: '{heading}' }
+      - { name: contact, component: button, label: Contact link beside the approaches }
+      - { name: seo, component: seo }
+
+  - name: supervision
+    label: Clinical Supervision
+    type: file
+    path: content/supervision.json
+    operations: false
+    fields:
+      - { name: heading, component: heading }
+      - { name: intro, component: intro }
+      - { name: button, component: button }
+      - { name: requirements, component: heading, label: Requirements section heading }
+      - { name: socialWork, component: linkedSection, label: Social work requirements }
+      - { name: counseling, component: linkedSection, label: Counseling requirements }
+      - { name: note, type: text, required: true, label: Note below the requirements }
+      - { name: formats, component: linkedSection, label: Individual and group supervision }
+      - { name: faqHeading, component: heading, label: Questions section heading }
+      - name: questions
+        type: object
+        label: Frequently asked questions
+        required: true
+        list:
+          min: 1
+          collapsible: { collapsed: true, summary: '{question}' }
+        fields:
+          - { name: question, type: string, label: Question, required: true }
+          - { name: answer, component: copy, label: Answer }
+      - { name: contact, component: button, label: Contact link beside the questions }
+      - { name: seo, component: seo }
+
+  - name: fees
+    label: Fees & Insurance
+    type: file
+    path: content/fees.json
+    operations: false
+    fields:
+      - name: fee
+        label: Individual therapy fee in dollars
+        description: Enter a number without the dollar sign.
+        type: number
+        required: true
+        options: { min: 1 }
+      - name: minutes
+        label: Session length in minutes
+        type: number
+        required: true
+        options: { min: 1 }
+      - { name: heading, component: heading }
+      - { name: payment, component: heading, label: Payment section heading }
+      - { name: button, component: button, label: Billing question link }
+      - name: sections
+        component: section
+        label: Insurance and payment information
+        list:
+          min: 1
+          collapsible: { collapsed: true, summary: '{heading}' }
+      - { name: seo, component: seo }
+
+  - name: contact
+    label: Contact
+    type: file
+    path: content/contact.json
+    operations: false
+    fields:
+      - { name: heading, component: heading }
+      - { name: intro, component: intro }
+      - { name: formHeading, component: heading, label: Form heading }
+      - { name: submit, component: button, label: Send button text }
+      - { name: confirmation, type: text, required: true, label: Thank you message after sending }
+      - name: office
+        component: heading
+        label: Office heading
+        description: To change the address, map or phone number, open **Office & photo**.
+      - { name: directions, component: button, label: Directions link }
+      - name: seo
+        component: seo
+        description: The office address is added to the summary automatically.
+
+  - name: practice
+    label: Office & photo
+    type: file
+    path: content/practice.json
+    operations: false
+    fields:
+      - { name: fullName, type: string, required: true, label: Full name without credentials }
+      - { name: credentials, type: string, required: true, label: Credentials after your name }
+      - name: phone
+        type: string
+        label: Office phone number
+        required: true
+        pattern:
+          regex: '^(\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}$'
+          message: Enter a 10-digit number, for example (312) 555-0100.
+      - name: street
+        type: string
+        label: Street address
+        required: true
+        description: The address updates the footer, contact page, directions and map.
+      - { name: city, type: string, required: true, label: City }
+      - name: state
+        type: string
+        required: true
+        label: State abbreviation
+        pattern: { regex: '^[A-Z]{2}$', message: 'Use two capital letters, such as IL.' }
+      - name: zip
+        type: string
+        required: true
+        label: ZIP code
+        pattern: { regex: '^\d{5}$', message: Enter a five-digit ZIP code. }
+      - name: portrait
+        type: image
+        label: Photo for Home and About Me
+        required: true
+        description: Choose a vertical photo with your face centered. JPG, PNG or WebP, up to 5 MB.
+      - name: portraitAlt
+        type: string
+        label: Photo description for screen readers
+        description: Briefly describe who is in the photo and the setting.
+        required: true

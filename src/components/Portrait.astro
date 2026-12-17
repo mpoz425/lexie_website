@@ -1,13 +1,18 @@
-<img
-  src="/lexie.webp" srcset="/lexie-small.webp 540w, /lexie.webp 960w"
+---
+import { Image } from 'astro:assets';
+import { portrait } from '../photos';
+import { practice } from '../practice';
+---
+<Image
+  src={portrait} widths={[540, 960]} format="webp" quality={88}
   sizes="(max-width: 820px) 310px, (max-width: 1500px) 30vw, 445px"
-  width="960" height="1200" fetchpriority="high"
-  alt="Lexie Martin-Browne seated in her Chicago therapy office"
+  loading="eager" fetchpriority="high"
+  alt={practice.portraitAlt}
 />
 <style>
   img {
     width: min(100%, 30vw, 445px); height: auto; margin-inline: auto;
-    border-radius: 18px;
+    border-radius: 18px; aspect-ratio: 4 / 5; object-fit: cover;
   }
   @media (max-width: 820px) {
     img { width: min(100%, 310px); }

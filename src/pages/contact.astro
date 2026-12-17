@@ -4,6 +4,7 @@ import ContactForm from '../components/ContactForm.astro';
 import Intro from '../components/Intro.astro';
 import Site from '../layouts/Site.astro';
 import { practice } from '../practice';
+import contact from '../../content/contact.json';
 
 const { phone, tel, street, city, state, zip } = practice;
 const locality = `${city}, ${state} ${zip}`;
@@ -12,19 +13,19 @@ const directions = `https://www.google.com/maps/search/?api=1&query=${address}`;
 const mapUrl = `https://www.google.com/maps?q=${address}&z=15&output=embed`;
 ---
 <Site
-  title="Contact Lexie Martin-Browne, LCSW | Chicago, IL"
-  description={`Contact Lexie about therapy or Illinois clinical supervision online or by phone. Find directions to ${street}, ${locality}.`}
+  title={contact.seo.title}
+  description={`${contact.seo.description} Find directions to ${street}, ${locality}.`}
 >
-  <Intro title="Contact me">
-    Ask about therapy, supervision or fees. Let me know whether you’d prefer a reply by email, text or phone.
+  <Intro title={contact.heading}>
+    {contact.intro}
   </Intro>
   <div class="section page contact-grid">
     <ContactForm />
     <section class="office">
-      <h2>Chicago office</h2>
+      <h2>{contact.office}</h2>
       <p>{street}<br />{locality}</p>
       <a class="link" href={`tel:${tel}`}><Phone size={18} />{phone}</a>
-      <a class="link" href={directions}>Get directions <ArrowUpRight size={18} /></a>
+      <a class="link" href={directions}>{contact.directions} <ArrowUpRight size={18} /></a>
       <iframe
         title={`Google Maps: ${street}, ${locality}`}
         src={mapUrl}

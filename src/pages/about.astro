@@ -2,42 +2,40 @@
 import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import Site from '../layouts/Site.astro';
 import Portrait from '../components/Portrait.astro';
+import RichText from '../components/RichText.astro';
+import about from '../../content/about.json';
 import { supervision, therapy } from '../practice';
 ---
-<Site
-  title="About Me | Lexie Martin-Browne, LCSW | Chicago Therapist & Supervisor"
-  description="Meet Lexie, an Illinois Licensed Clinical Social Worker and EMDR-trained therapist offering therapy and clinical supervision in Chicago."
->
+<Site {...about.seo}>
   <section class="banner">
     <div class="page section split intro">
       <Portrait />
       <div>
-        <h1>About Me</h1>
-        <p>I’m a licensed clinical social worker in Chicago. Most of my work is with adults who have anxiety, OCD or a history of trauma. I also supervise social workers and counselors in Illinois.</p>
-        <p>In sessions, I’ll tell you what I’m noticing and ask whether that matches your experience. If something we’ve tried isn’t helping, I’d like to hear about it so we can change course.</p>
-        <div class="actions"><a class="button" href="/contact/">Contact me <ArrowRight size={18} /></a></div>
+        <h1>{about.heading}</h1>
+        <RichText text={about.intro} />
+        <div class="actions"><a class="button" href="/contact/">{about.contact} <ArrowRight size={18} /></a></div>
       </div>
     </div>
   </section>
   <section class="section page split">
     <div>
-      <h2>Background and training</h2>
-      <a class="link" href="https://idfpr.illinois.gov/checklicense.html">Illinois LCSW #149.025180 <ArrowUpRight size={18} /></a>
+      <h2>{about.background}</h2>
+      <a class="link" href="https://idfpr.illinois.gov/checklicense.html">{about.license} <ArrowUpRight size={18} /></a>
     </div>
     <div>
       <article class="copy">
-        <h3>Education and experience</h3>
-        <p>I earned my Master of Social Work (MSW) at Washington University in St. Louis. I worked in crisis services, case management and outpatient therapy in St. Louis and Chicago before opening my practice in 2023.</p>
+        <h3>{about.education.heading}</h3>
+        <RichText text={about.education.text} />
       </article>
       <article class="copy">
-        <h3>Clinical training</h3>
-        <p>I’m trained in Eye Movement Desensitization and Reprocessing (EMDR). I also use exposure and response prevention (ERP) for OCD and relational and attachment-based talk therapy.</p>
-        <a class="link" href={therapy}>Individual therapy <ArrowRight size={18} /></a>
+        <h3>{about.training.heading}</h3>
+        <RichText text={about.training.text} />
+        <a class="link" href={therapy}>{about.training.link} <ArrowRight size={18} /></a>
       </article>
       <article class="copy">
-        <h3>Clinical supervision and consultation</h3>
-        <p>I offer individual and group clinical supervision for LSWs and LPCs pursuing independent licensure in Illinois. I also offer consultation on specific cases.</p>
-        <a class="link" href={supervision}>Supervision for LSWs and LPCs <ArrowRight size={18} /></a>
+        <h3>{about.supervision.heading}</h3>
+        <RichText text={about.supervision.text} />
+        <a class="link" href={supervision}>{about.supervision.link} <ArrowRight size={18} /></a>
       </article>
     </div>
   </section>

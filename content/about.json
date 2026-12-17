@@ -1,0 +1,25 @@
+{
+  "heading": "About Me",
+  "intro": "I’m a licensed clinical social worker in Chicago. Most of my work is with adults who have anxiety, OCD or a history of trauma. I also supervise social workers and counselors in Illinois.\n\nIn sessions, I’ll tell you what I’m noticing and ask whether that matches your experience. If something we’ve tried isn’t helping, I’d like to hear about it so we can change course.",
+  "contact": "Contact me",
+  "background": "Background and training",
+  "license": "Illinois LCSW #149.025180",
+  "education": {
+    "heading": "Education and experience",
+    "text": "I earned my Master of Social Work (MSW) at Washington University in St. Louis. I worked in crisis services, case management and outpatient therapy in St. Louis and Chicago before opening my practice in 2023."
+  },
+  "training": {
+    "heading": "Clinical training",
+    "text": "I’m trained in Eye Movement Desensitization and Reprocessing (EMDR). I also use exposure and response prevention (ERP) for OCD and relational and attachment-based talk therapy.",
+    "link": "Individual therapy"
+  },
+  "supervision": {
+    "heading": "Clinical supervision and consultation",
+    "text": "I offer individual and group clinical supervision for LSWs and LPCs pursuing independent licensure in Illinois. I also offer consultation on specific cases.",
+    "link": "Supervision for LSWs and LPCs"
+  },
+  "seo": {
+    "title": "About Me | Lexie Martin-Browne, LCSW | Chicago Therapist & Supervisor",
+    "description": "Meet Lexie, an Illinois Licensed Clinical Social Worker and EMDR-trained therapist offering therapy and clinical supervision in Chicago."
+  }
+}

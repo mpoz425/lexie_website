@@ -4,6 +4,7 @@ import '@fontsource-variable/newsreader';
 import '@fontsource-variable/dm-sans';
 import '../styles/site.css';
 import { navigation, practice, supervision, therapy } from '../practice';
+import { portrait as photo } from '../photos';
 
 interface Props {
   title: string;
@@ -12,7 +13,7 @@ interface Props {
 const { title, description } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
-const portrait = new URL('/lexie.webp', Astro.site).href;
+const portrait = new URL(photo.src, Astro.site).href;
 const url = Astro.site!.href;
 const business = `${url}#practice`;
 const person = `${url}#lexie`;
@@ -30,8 +31,8 @@ const graph = [
     },
   },
   {
-    '@type': 'Person', '@id': person, name: 'Lexie Martin-Browne',
-    jobTitle: 'Licensed Clinical Social Worker', honorificSuffix: 'LCSW',
+    '@type': 'Person', '@id': person, name: practice.fullName,
+    jobTitle: 'Licensed Clinical Social Worker', honorificSuffix: practice.credentials,
     url: new URL('/about/', url).href, image: portrait, worksFor: { '@id': business },
   },
   ...services.filter(service => path === '/' || path === service.path).map(service => ({
@@ -54,7 +55,7 @@ const graph = [
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:image" content={portrait} />
-    <script type="application/ld+json" set:html={JSON.stringify({ '@context':'https://schema.org', '@graph':graph })} />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context':'https://schema.org', '@graph':graph }).replaceAll('<', '\\u003c')} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -62,7 +63,7 @@ const graph = [
       <div class="wrap bar">
         <a class="brand" href="/">
           <img src="/waves.svg" alt="" width="46" height="41" />
-          <span>Lexie Martin-Browne<span class="suffix"><span>, </span>LCSW</span></span>
+          <span>{practice.fullName}<span class="suffix"><span>, </span>{practice.credentials}</span></span>
         </a>
         <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu">
           <Menu /><X />

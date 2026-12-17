@@ -2,9 +2,10 @@
 import { ArrowRight, CircleCheck } from '@lucide/astro';
 import { practice } from '../practice';
 import { licenses, replies, supervisionFormats, therapyFormats, timeframes } from '../contactOptions';
+import contact from '../../content/contact.json';
 ---
 <section aria-labelledby="inquiry-title">
-  <h2 id="inquiry-title">Your inquiry</h2>
+  <h2 id="inquiry-title">{contact.formHeading}</h2>
   <noscript>
     <p>Enable JavaScript to use the form, or call me at <a href={`tel:${practice.tel}`}>{practice.phone}</a>.</p>
   </noscript>
@@ -77,7 +78,7 @@ import { licenses, replies, supervisionFormats, therapyFormats, timeframes } fro
       <textarea name="message" id="message" rows="4" maxlength="400" aria-describedby="privacy"></textarea>
     </label>
     <p class="wide hint" id="privacy">This form sends an email to my office. Please don’t include health information or details that could identify a client.</p>
-    <button class="button wide" type="submit"><span>Send inquiry</span> <ArrowRight size={18} /></button>
+    <button class="button wide" type="submit"><span>{contact.submit}</span> <ArrowRight size={18} /></button>
   </form>
   <p id="send-error" role="alert" tabindex="-1" hidden>
     <span></span> You can also call <a href={`tel:${practice.tel}`}>{practice.phone}</a>.
@@ -85,7 +86,7 @@ import { licenses, replies, supervisionFormats, therapyFormats, timeframes } fro
   <div id="confirmation" role="status" tabindex="-1" hidden>
     <CircleCheck size={32} aria-hidden="true" />
     <h3>Inquiry sent</h3>
-    <p>Thank you for reaching out. I’ll get back to you using your preferred contact method.</p>
+    <p>{contact.confirmation}</p>
   </div>
 </section>
 
@@ -150,6 +151,7 @@ import { licenses, replies, supervisionFormats, therapyFormats, timeframes } fro
 
     const payload = { ...Object.fromEntries(new FormData(form)), requestId };
     const label = button.querySelector('span')!;
+    const submitText = label.textContent;
     error.hidden = true;
     button.disabled = true;
     label.textContent = 'Sending…';
@@ -176,7 +178,7 @@ import { licenses, replies, supervisionFormats, therapyFormats, timeframes } fro
     } finally {
       form.inert = false;
       button.disabled = false;
-      label.textContent = 'Send inquiry';
+      label.textContent = submitText;
     }
   });
   window.addEventListener('hashchange', applyTopic);

@@ -1,0 +1,6 @@
+---
+import { renderRichText } from '../richText';
+
+interface Props { text: string }
+---
+<Fragment set:html={renderRichText(Astro.props.text)} />

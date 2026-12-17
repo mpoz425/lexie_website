@@ -2,68 +2,52 @@
 import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import Site from '../layouts/Site.astro';
 import Intro from '../components/Intro.astro';
+import RichText from '../components/RichText.astro';
+import page from '../../content/supervision.json';
 ---
-<Site
-  title="Illinois Clinical Supervision for LSWs & LPCs | Lexie Martin-Browne, LCSW"
-  description="Individual and group clinical supervision for Illinois LSWs and LPCs with Lexie Martin-Browne, LCSW. Compare LCSW and LCPC requirements and ask about openings."
->
-  <Intro title="Clinical supervision in Illinois" action="Ask about supervision" href="/contact/#supervision">
-    I offer individual and group clinical supervision for Illinois LSWs and LPCs working toward independent licensure. I also offer consultation if you’d like a second opinion on a case.
+<Site {...page.seo}>
+  <Intro title={page.heading} action={page.button} href="/contact/#supervision">
+    {page.intro}
   </Intro>
   <section class="page section">
-    <h2>Supervision requirements</h2>
+    <h2>{page.requirements}</h2>
     <div class="tracks">
       <article class="copy">
-        <h3>LSW to LCSW</h3>
-        <p>Illinois requires licensed social workers to meet with an LCSW for an average of at least four hours a month to discuss cases and treatment.</p>
-        <a class="link" href="https://ilga.gov/commission/jcar/admincode/068/068014700000200R.html">Illinois social work requirements <ArrowUpRight size={17} /></a>
+        <h3>{page.socialWork.heading}</h3>
+        <RichText text={page.socialWork.text} />
+        <a class="link" href="https://ilga.gov/commission/jcar/admincode/068/068014700000200R.html">{page.socialWork.link} <ArrowUpRight size={17} /></a>
       </article>
       <article class="copy">
-        <h3>LPC to LCPC</h3>
-        <p>In Illinois, an LCSW can supervise a licensed professional counselor. You’ll need ongoing clinical oversight and at least one hour of face-to-face supervision each week to review counseling and case management.</p>
-        <a class="link" href="https://www.ilga.gov/commission/jcar/admincode/068/068013750B01300R.html">Illinois counseling requirements <ArrowUpRight size={17} /></a>
+        <h3>{page.counseling.heading}</h3>
+        <RichText text={page.counseling.text} />
+        <a class="link" href="https://www.ilga.gov/commission/jcar/admincode/068/068013750B01300R.html">{page.counseling.link} <ArrowUpRight size={17} /></a>
       </article>
     </div>
-    <p class="note">Before counting hours, check the full requirements with the Illinois Department of Financial and Professional Regulation and your employer.</p>
+    <p class="note">{page.note}</p>
   </section>
   <section class="tint">
     <div class="page section split">
       <div>
-        <h2>Individual or group supervision?</h2>
-        <a class="link" href="/about/">My clinical background <ArrowRight size={18} /></a>
+        <h2>{page.formats.heading}</h2>
+        <a class="link" href="/about/">{page.formats.link} <ArrowRight size={18} /></a>
       </div>
       <div class="copy">
-        <p>In individual supervision, we meet one-on-one. We can spend the session on a case you’re finding difficult, review what you’ve tried and talk through your next steps.</p>
-        <p>In group supervision, you’ll discuss cases with me and other clinicians. You’ll hear how others approach similar situations and have a chance to ask questions about their decisions.</p>
+        <RichText text={page.formats.text} />
       </div>
     </div>
   </section>
   <section class="page section split">
     <div>
-      <h2>Common questions</h2>
-      <a class="link" href="/contact/#supervision">Contact me <ArrowRight size={18} /></a>
+      <h2>{page.faqHeading}</h2>
+      <a class="link" href="/contact/#supervision">{page.contact} <ArrowRight size={18} /></a>
     </div>
     <div>
-      <details>
-        <summary>What kinds of cases can we discuss?</summary>
-        <p>My clinical work includes OCD, anxiety and complex trauma. For example, if a client with OCD keeps asking for reassurance, we can discuss how to respond without reinforcing the compulsion.</p>
-      </details>
-      <details>
-        <summary>Can I work with a supervisor outside my workplace?</summary>
-        <p>Yes. Illinois allows both social workers and counselors to hire an outside supervisor. Check with your employer first so we can agree on oversight and how to protect client privacy.</p>
-      </details>
-      <details>
-        <summary>Is consultation the same as supervision?</summary>
-        <p>No. A consultation is a discussion about a clinical question. You need a formal supervision arrangement to count hours toward licensure.</p>
-      </details>
-      <details>
-        <summary>How much does supervision cost?</summary>
-        <p><a href="/contact/#supervision">Contact me</a> for current rates, meeting options and availability. The therapy fees listed on this site don’t apply to supervision.</p>
-      </details>
-      <details>
-        <summary>What should I include in my first message?</summary>
-        <p>Let me know which license you hold, when you’d like to start and whether you’re interested in individual supervision, group supervision or both. Please don’t include any details that could identify a client.</p>
-      </details>
+      {page.questions.map(({question, answer}) => (
+        <details>
+          <summary>{question}</summary>
+          <RichText text={answer} />
+        </details>
+      ))}
     </div>
   </section>
 </Site>

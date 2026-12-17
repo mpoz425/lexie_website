@@ -1,0 +1,29 @@
+{
+  "fee": 175,
+  "minutes": 53,
+  "heading": "Fees and insurance",
+  "payment": "Paying for therapy",
+  "button": "Ask a billing question",
+  "sections": [
+    {
+      "heading": "Insurance I accept",
+      "text": "I accept Blue Cross Blue Shield PPO plans (including Anthem Blue Cross) and Aetna PPO plans. Before your first visit, ask your insurer whether I’m in network and what you’ll owe per session."
+    },
+    {
+      "heading": "Out-of-network benefits & sliding scale",
+      "text": "If I’m out of network, I can give you an itemized receipt called a superbill to submit to your insurer for possible reimbursement. If you’re uninsured or I’m out of network, ask whether a reduced fee is available."
+    },
+    {
+      "heading": "Good Faith Estimate",
+      "text": "If you’re uninsured or paying for care without using insurance, you have the right to a Good Faith Estimate of expected charges. Learn more at [CMS.gov](https://www.cms.gov/nosurprises) or call [800-985-3059](tel:+18009853059)."
+    },
+    {
+      "heading": "Supervision fees",
+      "text": "I bill separately for [individual and group clinical supervision](/clinical-supervision-illinois/). Please [contact me for rates](/contact/#supervision)."
+    }
+  ],
+  "seo": {
+    "title": "Therapy Fees & Insurance | Lexie Martin-Browne, LCSW | Chicago",
+    "description": "Check individual therapy fees, accepted insurance plans, sliding scale options, and out-of-network billing for Chicago and Illinois telehealth sessions."
+  }
+}
