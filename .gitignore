@@ -2,5 +2,8 @@ node_modules/
 dist/
 .astro/
 .vercel/
+.cloudflare/
+.wrangler/
+.dev.vars*
 .env*
 !.env.example
