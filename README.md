@@ -16,7 +16,7 @@
 
 **Before you save:** Treat everything here as public, including uploaded photos. Never include client information or inquiry messages. To replace the portrait, upload a new photo in **Office & photo**, select it and update its description. Don't delete the current photo first.
 
-**Save sends your change** to GitHub's `main` branch. [GitHub Actions](https://github.com/mpoz425/lexie_website/actions/workflows/deploy.yml) checks the site and publishes the latest passing build to Cloudflare. After the domain is connected, refresh the website once the run succeeds. If a run fails, the previous version stays online. To correct a mistake, edit and save again. For older wording, open the relevant [content file](content/) on GitHub and select **History**.
+**Save publishes your change** to GitHub's `main` branch. If Vercel is connected to `main` with automatic deployments enabled, the website updates after the build finishes. Refresh the page and check your change. To correct a mistake, edit and save again. For older wording, open the relevant [content file](content/) on GitHub and select **History**.
 
 ### One-time setup for the repository owner
 
@@ -24,41 +24,31 @@
 2. Open `lexie_website` on `main`. The editor reads [`.pages.yml`](.pages.yml) automatically. Open **Home** and check the existing text.
 3. Accounts with GitHub write access can sign in directly. For someone who only edits content, use **Collaborators** in Pages CMS to invite them by email instead of granting repository write access. Share the editor link above.
 
-The CMS needs no deployment or email credentials.
+The CMS needs no Vercel secrets. Inquiry delivery, form validation and email credentials stay outside the editor.
 
 ## Development
 
-Astro site for a Chicago therapy and clinical supervision practice. The six pages and responsive images are built ahead of time; `/api/contact/` runs on Cloudflare Workers. Use the latest Node 22 LTS patch (22.23.4 or newer) and npm 9.6.5+.
+Astro site for a Chicago therapy and clinical supervision practice. The six public pages are prerendered; `/api/contact/` runs as a Vercel function. Use Node 22.23.4+ and npm 9.6.5+.
 
 ```sh
 npm ci
 npm run check
 npm test
 npm run build
-node --test tests/worker.smoke.mjs
-npx cf deploy --prebuilt --dry-run
 npm run dev
 ```
 
-`npm run preview` serves the built Worker locally. Astro's Cloudflare adapter writes the deployment to `.cloudflare/output`. Missing email secrets are expected in local and pull request builds. After changing bindings, run `npx cf workers types`.
-
-### Deploy and switch hosts
-
-1. In Cloudflare **Workers & Pages**, set up a `workers.dev` subdomain and confirm `lexie-website` is available in the intended account. No Cloudflare Git integration or interactive login from Actions is needed.
-2. Before merging, add four [GitHub Actions repository secrets](https://github.com/mpoz425/lexie_website/settings/secrets/actions): `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` (a [Workers deployment token](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/) scoped to this account), `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` (below). Only give trusted maintainers repository write access: they can change the workflow. Use Pages CMS collaborators for content-only access.
-3. [The workflow](.github/workflows/deploy.yml) checks pull requests without deployment secrets. Pushes to `main` and **Run workflow** on `main` deploy the tested build and both email secrets together. If setup was incomplete, add the missing secrets and run it again on `main`. [Vercel auto-deploys](vercel.json) are disabled for revisions containing this configuration. Keep the existing Vercel deployment and DNS in place.
-4. First verify the public `workers.dev` URL shown in Actions. Check the six pages, the latest About and Supervision edits, the sitemap, `/home` redirect and contact delivery. Confirm the `site` origin in `astro.config.mjs` and `public/robots.txt`.
-5. Only **after verification**, record existing DNS for rollback, confirm the domain is active on Cloudflare, and add `domains: ['www.martinbrownelcsw.com']` under `worker` in `cloudflare.config.ts` in a follow-up change. Review any conflicting DNS records before switching, grant the required zone permissions for [custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), and leave mail records intact. Verify HTTPS and the apex redirect. Keep the old host available until confirmed; to roll back, remove the Worker domain and restore the previous web DNS records.
+Deploy the repository with Vercel's Astro preset and default build/output settings. Remove any hardcoded static `dist/` output override: the Astro adapter produces `.vercel/output` including the function. Confirm the `site` origin in `astro.config.mjs` and `public/robots.txt` before launch.
 
 ### Contact form
 
 1. [Verify a sending domain in Resend](https://resend.com/domains) using the DNS records Resend provides. Create a [sending-only API key](https://resend.com/api-keys) for that domain.
-2. Use that key for `RESEND_API_KEY` and a plain address on the verified domain, e.g. `inquiries@martinbrownelcsw.com`, for `CONTACT_FROM_EMAIL`. The deploy step uploads them as Worker secrets. Never commit credentials or put them in the CMS.
-3. Set a Cloudflare rate limit for `POST /api/contact/` before directing public traffic to the form. With the practice's approval, use fictional details for a smoke test and confirm receipt in Lexie's inbox. The recipient is fixed in `src/practice.ts`; Reply-To is the visitor's address.
+2. Under Vercel → Project Settings → Environment Variables, set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` for Production. The latter is a plain address on the verified domain, e.g. `inquiries@martinbrownelcsw.com`. Neither variable should be public. Leave credentials unset in untrusted previews.
+3. Redeploy. Set a Vercel Firewall rate limit for `POST /api/contact/` before directing public traffic to the form. With the practice's approval, use fictional details for a smoke test and confirm receipt in Lexie's inbox. The recipient is fixed in `src/practice.ts`; Reply-To is the visitor's address.
 
 `npm test` uses a mock provider and sends no email. For development, see `.env.example`. Without sender credentials the endpoint returns 503, the form keeps entries for retry and shows the office number. A success means Resend accepted the message, not that it reached the inbox. Retries of an unchanged submission reuse the same delivery key. The form never sends automated replies to visitors.
 
-Use `/contact/#supervision` and `/contact/#therapy` to preselect the relevant fields. The server checks the required fields again and sends a branded HTML email with a plain-text alternative. The application does not log or store inquiry bodies. Cloudflare, Resend and the receiving mailbox process the data; review the practice's privacy requirements, vendor terms, retention and tracking settings before enabling real submissions. Even a general inquiry can include health information. This form is not for clinical intake.
+Use `/contact/#supervision` and `/contact/#therapy` to preselect the relevant fields. The server checks the required fields again and sends a branded HTML email with a plain-text alternative. The application does not log or store inquiry bodies. Vercel, Resend and the receiving mailbox process the data; review the practice's privacy requirements, vendor terms, retention and tracking settings before enabling real submissions. Even a general inquiry can include health information. This form is not for clinical intake.
 
 ## Rebuild plan
 
@@ -84,7 +74,7 @@ Keep one substantial supervision page until the two professions have enough dist
 1. Get Lexie's approval of the first-person copy, education, work history, license, portrait use, individual fee and insurance list. Check that directory listings and directions match the office address in `content/practice.json`.
 2. Ask Lexie for fees, openings, virtual/in-person options, documentation process and employer coordination requirements for individual and group supervision. Publish confirmed specifics in place of the inquiry-only FAQ. Do not infer these from therapy policies.
 3. Review current [social work rules](https://ilga.gov/commission/jcar/admincode/068/068014700000200R.html), [counseling rules](https://www.ilga.gov/commission/jcar/admincode/068/068013750B01300R.html), and [IDFPR license status](https://idfpr.illinois.gov/checklicense.html). Recheck when requirements change.
-4. Check the `/home` and `/home/` redirects to `/`, slash handling for `/services`, `/fees-insurance` and `/contact`, canonical URLs, mobile navigation, the two contact paths, and the live sitemap after DNS cutover.
+4. Configure permanent host redirects from `/home` and `/home/` to `/`, and normalize the existing `/services`, `/fees-insurance` and `/contact` paths to their slash variants. Astro includes a static `/home/` fallback. Check old links, canonical URLs, mobile navigation, the two contact paths, and the live sitemap after DNS cutover.
 
 ### After launch
 
