@@ -1,12 +1,12 @@
 {
   "heading": "About Me",
-  "intro": "Welcome! I am an LCSW located in Chicago, IL and provide therapeutic services both in person and virtually for clients located in Illinois. \n\nI primarily work with adults who have a history of anxiety, OCD, ADHD, and trauma. My approach brings together a range of evidence based therapies, including EMDR and ERP, alongside relational and attachment-based talk therapy. I am passionate about working with adults who are eager to engage in the therapeutic process, including other therapists!",
+  "intro": "Welcome! I am an LCSW located in Chicago, IL and provide therapeutic services both in person and virtually for clients located in Illinois.",
   "contact": "Contact Me",
   "background": "Background and training",
   "license": "Illinois LCSW #149.025180",
   "education": {
     "heading": "Education and experience",
-    "text": "I earned my Master of Social Work (MSW) at Washington University in St. Louis. I worked in crisis services, case management and outpatient therapy in St. Louis and Chicago before opening my practice in 2023."
+    "text": "I earned my Master of Social Work at Washington University in St. Louis and started my career in community mental health with an emphasis on crisis services on the 988 helpline before transitioning to school based services in the greater St. Louis area. I moved to Chicago in 2021 where I started my career in private practice and opened my own practice in 2023."
   },
   "training": {
     "heading": "Clinical training",
@@ -15,7 +15,7 @@
   },
   "supervision": {
     "heading": "Clinical supervision and consultation",
-    "text": "I offer individual and group clinical supervision for LSWs and LPCs pursuing independent licensure in Illinois. I also offer consultation on specific cases.",
+    "text": "I offer individual clinical supervision for LSWs and LPCs pursuing independent licensure in Illinois. I also offer consultation for therapist's seeking support on specific cases.",
     "link": "Supervision for LSWs and LPCs"
   },
   "seo": {
